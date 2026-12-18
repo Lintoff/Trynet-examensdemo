@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trynet — Profiler</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="candidate-screen">
+  <div class="test-banner" id="testBanner" role="status" hidden>Testmiljö</div>
+  <header class="app-header">
+    <svg class="header-snout" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><clipPath id="snoutWaves"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+      <g clip-path="url(#snoutWaves)">
+        <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.55"/>
+        <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.32"/>
+        <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.16"/>
+      </g>
+      <ellipse cx="94" cy="122" rx="50" ry="36" fill="#21694B"/>
+      <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+      <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+    </svg>
+    <div class="app-header-bar">
+      <div class="app-header-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><clipPath id="brandClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+            <circle cx="100" cy="100" r="92" fill="#103F2C" stroke="#F3FBF6" stroke-width="9"/>
+            <g clip-path="url(#brandClip)">
+              <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+              <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+              <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+            </g>
+            <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+            <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+            <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          </svg>
+          <span class="brand-name">Trynet</span>
+        </div>
+        <nav class="app-nav">
+          <a href="index.html" class="app-nav-link">Uppdrag</a>
+          <a href="candidates.html" class="app-nav-link app-nav-link--active" data-matching-group-only hidden>Profiler</a>
+          <a href="admin.html" class="app-nav-link" data-admin-only hidden>Adminpanel</a>
+          <a href="radar.html" class="app-nav-link">Marknadsradar</a>
+          <a href="settings.html" class="app-nav-link">Inställningar</a>
+          <a href="handbok.html" class="app-nav-link">Bökigt?</a>
+        </nav>
+      </div>
+      <div class="app-header-right">
+        <button type="button" class="app-header-feedback" id="feedbackBtn" hidden>Grymta till Trynet</button>
+      </div>
+    </div>
+    <div class="app-header-title">
+      <h1 class="page-title">Profiler</h1>
+      <div class="app-header-stats" id="headerStats">Laddar…</div>
+    </div>
+  </header>
+
+  <div class="page">
+
+  <main class="table-area page-card candidate-page has-help">
+    
+    <button type="button" class="help-btn help-btn--top" aria-expanded="false" aria-controls="helpPanel" aria-label="Hjälp" title="Hjälp">?</button>
+    <div class="help-panel" id="helpPanel" hidden>
+      <svg class="help-snout" width="40" height="40" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><clipPath id="helpClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+          <circle cx="100" cy="100" r="92" fill="#103F2C"/>
+          <g clip-path="url(#helpClip)">
+            <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+            <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+            <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+          </g>
+          <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+          <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+        </svg>
+      <div class="help-text">
+        <p>Klicka på ett namn i listan för att visa profilen. Under Skapa min profil eller Min profil fyller du i och ändrar din egen profil, också din bostadsort; Trynet föreslår orter medan du skriver. När du skapar profilen kan du trycka på Fyll i från CV, så fyller AI i formuläret från ditt CV. Finns det redan en profil för dig, be admin koppla den till ditt konto.</p>
+        <p>På en befintlig profil kan du välja Föreslå kompetenser eller Komplettera från CV eller text. Granska förslagen, markera det som stämmer och lägg till det i formuläret. Inget tas bort eller ersätts. Tryck på Spara när du är klar.</p>
+        <div class="help-admin" data-admin-only hidden>
+          <p class="help-sub">För admin</p>
+          <p>Klicka på Redigera för att ändra informationen eller inaktivera/aktivera en profil. Under Ny profil går det att fylla i själv eller trycka på Fyll i från CV, så fyller AI i formuläret från ett CV.</p>
+          <p>Under Redigera kopplar du en profil till en persons konto. Underkonsulter finns på en egen flik och kan bara ses och förvaltas av admin och superadmin. De kopplas inte till konton. Välj kandidattyp i formuläret; ta först bort en eventuell kontokoppling om en intern profil ska bli underkonsult.</p>
+        </div>
+      </div>
+    </div>
+    
+    <p id="candidateStatus" role="status" aria-live="polite">Laddar profiler…</p>
+    <div id="candidateContent" hidden>
+      <div id="profileBrowser">
+        <div class="profile-toolbar">
+          <div class="profile-tabs" id="candidateTabs" data-admin-only hidden role="group" aria-label="Profiltyp">
+            <button type="button" id="internalTab" class="active" aria-pressed="true">Interna</button>
+            <button type="button" id="subcontractorTab" aria-pressed="false">Underkonsulter</button>
+          </div>
+          <input id="candidateSearch" type="search" class="keyword-search profile-search" placeholder="Sök namn eller konsult-ID" aria-label="Sök namn eller konsult-ID">
+          <label class="profile-show-inactive" data-admin-only hidden><input id="showInactive" type="checkbox"> Visa även inaktiva</label>
+          <span class="profile-spacer"></span>
+          <button id="newCandidate" type="button" class="btn-refresh" data-admin-only hidden>+ Ny profil</button>
+          
+          <button id="ownProfile" type="button" class="btn-refresh" hidden>Skapa min profil</button>
+        </div>
+        <div class="profile-layout" id="profileLayout">
+          <div class="profile-list" id="candidateList" role="list" aria-label="Profiler" tabindex="-1"></div>
+          <section class="profile-detail" id="profileDetail" aria-label="Profil"></section>
+        </div>
+      </div>
+      <div>
+        <section id="candidateEditor" class="candidate-editor" hidden aria-labelledby="editorHeading">
+          
+          <div class="editor-head">
+            <button type="button" id="editorBack" class="link-btn profile-back-editor">← Tillbaka</button>
+            <h2 id="editorHeading">Redigera profil</h2>
+            <p id="candidateIdentity" class="editor-meta"></p>
+          </div>
+          
+          <div id="cvImport" class="cv-import" hidden>
+            <input type="file" id="cvFile" accept=".pdf,.docx" hidden>
+            <button type="button" id="cvImportButton" class="btn-run">Fyll i från CV</button>
+            <span class="cv-import-hint">PDF eller Word (.docx), högst 10 MB</span>
+          </div>
+          
+          <div id="aiBubble" class="ai-bubble" role="status" aria-live="polite" hidden>
+            <svg class="ai-bubble-snout" width="40" height="40" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><clipPath id="aiBubbleClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+              <circle cx="100" cy="100" r="92" fill="#103F2C"/>
+              <g clip-path="url(#aiBubbleClip)">
+                <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+                <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+                <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+              </g>
+              <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+              <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+              <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+            </svg>
+            <div class="ai-bubble-text">
+              <p class="ai-bubble-heading" id="aiBubbleHeading" hidden>GRYMT!</p>
+              <p id="aiBubbleSummary"></p>
+              <ul id="aiBubbleUncertain" hidden></ul>
+              <p class="ai-bubble-note" id="aiBubbleNote"></p>
+            </div>
+          </div>
+          <fieldset id="suggestionControls" class="profile-suggestions" hidden>
+            <legend class="sr-only">Komplettera profilen med AI</legend>
+            <details id="suggestionDetails" class="suggestion-details">
+              <summary>Komplettera med AI</summary>
+              <p>Förslagen utgår från den sparade profilen. Du väljer tillägg och sparar själv. Befintligt innehåll behålls.</p>
+              <button type="button" id="suggestSkills" class="btn-refresh">Föreslå kompetenser</button>
+              <details id="additionInput">
+                <summary>Komplettera från CV eller text</summary>
+                <label for="additionFile">CV (PDF eller Word, högst 10 MB)</label>
+                <input type="file" id="additionFile" accept=".pdf,.docx">
+                <label for="additionText">Eller klistra in text, till exempel en arbetsbeskrivning</label>
+                <textarea id="additionText" rows="5" maxlength="40000"></textarea>
+                <button type="button" id="suggestFromMaterial" class="btn-refresh">Föreslå tillägg</button>
+              </details>
+            </details>
+            <p id="suggestionStatus" role="status" aria-live="polite"></p>
+            <section id="suggestionReview" hidden aria-label="Granska AI-förslag">
+              <p>Markera det som stämmer och som du vill lägga till. ”Behöver bekräftas” är en möjlig kompetens eller uppgift som underlaget inte säkert visar.</p>
+              <div id="suggestionList"></div>
+              <ul id="suggestionNotes" hidden></ul>
+              <button type="button" id="applySuggestions" class="btn-run" disabled>Lägg till valda i formuläret</button>
+              <button type="button" id="dismissSuggestions" class="btn-refresh">Stäng förslagen</button>
+            </section>
+          </fieldset>
+          <form id="candidateForm">
+            <fieldset id="candidateFields">
+              <legend class="sr-only">Kandidatprofil</legend>
+              <div class="editor-columns">
+                <div class="editor-col">
+                  <div class="editor-field">
+                    <label for="candidateName">Namn</label>
+                    <input id="candidateName" required maxlength="200" autocomplete="off">
+                  </div>
+                  
+                  <div class="editor-field">
+                    <label for="candidateHomeLocation">Bostadsort</label>
+                    <input id="candidateHomeLocation" maxlength="100" autocomplete="off" list="homeLocationOptions">
+                    <datalist id="homeLocationOptions"></datalist>
+                  </div>
+                  <label id="candidateTypeArea">Kandidattyp
+                    <select id="candidateType">
+                      <option value="internal">Intern konsult</option>
+                      <option value="subcontractor">Underkonsult</option>
+                    </select>
+                  </label>
+                  <div id="accountArea" class="candidate-account" hidden>
+                    <label for="candidateAccount">Konto</label>
+                    <select id="candidateAccount"></select>
+                    <button id="saveAccount" type="button" class="btn-refresh">Spara koppling</button>
+                    <p>Personen kan då själv redigera profilen. Utan konto kan bara admin ändra den.</p>
+                  </div>
+                  <div id="candidateActiveArea">
+                    <label class="candidate-active"><input id="candidateActive" type="checkbox" checked> Aktiv kandidat</label>
+                    <p>Inaktivera en kandidat för att behålla profilen och konsult-ID:t. Kandidaten kan återaktiveras senare.</p>
+                  </div>
+                  <fieldset class="candidate-skills">
+                    <legend>Kompetenser</legend>
+                    <label for="skillSearch">Sök kompetens eller synonym</label>
+                    <input id="skillSearch" type="search" autocomplete="off" aria-controls="skillPanel" aria-expanded="false">
+                    <div id="skillPanel" class="skill-panel" hidden>
+                      <p id="skillJumpStatus" class="skill-jump-status" role="status" aria-live="polite"></p>
+                      
+                      <div id="skillAddArea" class="skill-add-area" hidden></div>
+                      <p id="skillAddStatus" class="skill-add-status" role="status" aria-live="polite"></p>
+                      <div id="candidateSkills"></div>
+                      <button id="skillsDone" type="button" class="btn-refresh">Klar</button>
+                    </div>
+                    <div id="selectedSkills" class="selected-skills"></div>
+                  </fieldset>
+                </div>
+                <div class="editor-col">
+                  
+                  <fieldset class="editor-list">
+                    <legend>Arbetslivserfarenhet</legend>
+                    <div id="workRows"></div>
+                  </fieldset>
+                  <fieldset class="editor-list">
+                    <legend>Utbildning</legend>
+                    <div id="educationRows"></div>
+                  </fieldset>
+                  <fieldset class="editor-list">
+                    <legend>Certifikat</legend>
+                    <div id="certificateRows"></div>
+                  </fieldset>
+                  <div class="free-text-heading">
+                    <label for="candidateDescription">Fritext</label>
+                    <button id="freeTextHelpToggle" type="button" class="help-toggle" aria-expanded="false" aria-controls="freeTextHelp"
+                            aria-label="Vad skrivs i Fritext?" title="Vad skrivs i Fritext?">?</button>
+                  </div>
+                  <p id="freeTextHelp" class="field-help" hidden>Det som inte får plats i rutorna ovan men som är nyttigt för bedömningen, till exempel språk.</p>
+                  <textarea id="candidateDescription" rows="5"></textarea>
+                </div>
+              </div>
+              
+              <div class="candidate-actions editor-actions">
+                <button id="saveCandidate" type="submit" class="btn-run">Spara</button>
+                <button id="cancelCandidate" type="button" class="btn-refresh">Stäng</button>
+                <button id="reloadCandidate" type="button" class="btn-refresh" hidden>Läs in senaste profilen</button>
+                <button id="reloadSkills" type="button" class="btn-refresh" hidden>Läs in kompetenslistan</button>
+              </div>
+            </fieldset>
+          </form>
+          
+          <div id="leaveWarning" class="leave-warning" role="alert" hidden>
+            <span>Du har osparade ändringar. Vill du lämna formuläret ändå?</span>
+            <button type="button" id="leaveConfirm" class="btn-refresh">Lämna</button>
+            <button type="button" id="leaveStay" class="btn-run">Stanna kvar</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <script src="faro-init.js"></script>
+  <script src="session.js"></script>
+  <script src="notice.js"></script>
+  <script src="grymta.js"></script>
+  <script src="help.js"></script>
+  <script src="candidate-lists.js"></script>
+  <script src="candidate-additions.js"></script>
+  <script src="source-labels.js"></script>
+  <script src="ai-result.js"></script>
+  <script src="candidates.js"></script>
+</body>
+</html>

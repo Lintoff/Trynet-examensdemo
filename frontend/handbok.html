@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trynet – Användarhandbok</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="handbook-screen">
+  <div class="test-banner" id="testBanner" role="status" hidden>Testmiljö</div>
+  <header class="app-header">
+    <svg class="header-snout" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><clipPath id="snoutWaves"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+      <g clip-path="url(#snoutWaves)">
+        <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.55"/>
+        <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.32"/>
+        <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.16"/>
+      </g>
+      <ellipse cx="94" cy="122" rx="50" ry="36" fill="#21694B"/>
+      <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+      <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+    </svg>
+    <div class="app-header-bar">
+      <div class="app-header-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><clipPath id="brandClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+            <circle cx="100" cy="100" r="92" fill="#103F2C" stroke="#F3FBF6" stroke-width="9"/>
+            <g clip-path="url(#brandClip)">
+              <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+              <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+              <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+            </g>
+            <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+            <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+            <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          </svg>
+          <span class="brand-name">Trynet</span>
+        </div>
+        <nav class="app-nav">
+          <a href="index.html" class="app-nav-link">Uppdrag</a>
+          <a href="candidates.html" class="app-nav-link" data-matching-group-only hidden>Profiler</a>
+          <a href="admin.html" class="app-nav-link" data-admin-only hidden>Adminpanel</a>
+          <a href="radar.html" class="app-nav-link">Marknadsradar</a>
+          <a href="settings.html" class="app-nav-link">Inställningar</a>
+          <a href="handbok.html" class="app-nav-link app-nav-link--active" aria-current="page">Bökigt?</a>
+        </nav>
+      </div>
+      <div class="app-header-right">
+        <button type="button" class="app-header-feedback" id="feedbackBtn" hidden>Grymta till Trynet</button>
+      </div>
+    </div>
+    <div class="app-header-title">
+      <h1 class="page-title">Användarhandbok</h1>
+    </div>
+  </header>
+
+  <div class="page">
+  
+  <main class="handbook">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="hbClipW"><rect x="128" y="20" width="72" height="88"/></clipPath>
+    </defs>
+    <symbol id="badge-user" viewBox="28 6 174 176"><g clip-path="url(#hbClipW)" fill="none" style="stroke:var(--b-snout)" stroke-width="10"><circle cx="128" cy="108" r="22" opacity="0.85"/><circle cx="128" cy="108" r="38" opacity="0.55"/><circle cx="128" cy="108" r="54" opacity="0.28"/></g><ellipse cx="100" cy="128" rx="64" ry="46" style="fill:var(--b-snout)"/><ellipse cx="76" cy="130" rx="11" ry="17" style="fill:var(--b-nose)"/><ellipse cx="124" cy="130" rx="11" ry="17" style="fill:var(--b-nose)"/></symbol>
+    <symbol id="badge-admin" viewBox="28 6 174 176"><ellipse cx="100" cy="128" rx="64" ry="46" style="fill:var(--b-snout)"/><ellipse cx="76" cy="130" rx="11" ry="17" style="fill:var(--b-nose)"/><ellipse cx="124" cy="130" rx="11" ry="17" style="fill:var(--b-nose)"/><path d="M160 26 Q167.28 44.72 186 52 Q167.28 59.28 160 78 Q152.72 59.28 134 52 Q152.72 44.72 160 26 Z" style="fill:var(--b-spark)"/><path d="M128 12 Q131.36 20.64 140 24 Q131.36 27.36 128 36 Q124.64 27.36 116 24 Q124.64 20.64 128 12 Z" style="fill:var(--b-spark)"/><path d="M186 84 Q188.8 91.2 196 94 Q188.8 96.8 186 104 Q183.2 96.8 176 94 Q183.2 91.2 186 84 Z" style="fill:var(--b-spark)"/></symbol>
+    <symbol id="badge-superadmin" viewBox="28 6 174 176"><ellipse cx="100" cy="128" rx="64" ry="46" style="fill:var(--b-snout)"/><ellipse cx="76" cy="130" rx="11" ry="17" style="fill:var(--b-nose)"/><ellipse cx="124" cy="130" rx="11" ry="17" style="fill:var(--b-nose)"/><path d="M62 92 L54 38 L80 62 L100 26 L120 62 L146 38 L138 92 Z" fill="#F7C948" style="stroke:var(--b-snout)" stroke-width="7" stroke-linejoin="round"/></symbol>
+  </svg>
+
+    <div class="hb-layout">
+    <aside class="hb-side">
+      <div class="hb-search">
+        <label class="hb-fieldlabel" for="hbSearch">Sök i handboken</label>
+        <input id="hbSearch" type="search" autocomplete="off" placeholder="T.ex. topp 10, favoriter" aria-controls="hbResults">
+        <div id="hbResults" role="listbox" aria-label="Sökträffar" hidden></div>
+      </div>
+
+  <nav class="hb-toc" aria-label="Innehåll">
+    <p class="toc-title">Innehåll</p>
+    <ol>
+      <li><a href="#borja-har">Börja här</a></li>
+      <li><a href="#kom-igang">Kom igång</a>
+        <ol>
+          <li><a href="#menyn">Menyn</a></li>
+          <li><a href="#notiser">Notis-loggan</a></li>
+          <li><a href="#grymta">Grymta till Trynet</a></li>
+          <li><a href="#hjalpen">Frågetecknen</a></li>
+        </ol>
+      </li>
+      <li><a href="#uppdrag">Uppdrag</a>
+        <ol>
+          <li><a href="#hitta-uppdrag">Hitta uppdrag</a></li>
+          <li><a href="#bast-match">Bäst match</a></li>
+          <li><a href="#ai-analys">Analysera med AI</a></li>
+          <li><a href="#sparade">Favoriter</a></li>
+          <li><a href="#sparade-sokningar">Sparade sökningar</a></li>
+          <li><a href="#lagg-till">Lägg till uppdrag</a></li>
+          <li><a href="#doljs">Varför försvinner uppdrag?</a></li>
+          <li data-admin-only hidden><a href="#kandidatfilter"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Rullistan Kandidat</a></li>
+          <li data-admin-only hidden><a href="#underkonsulter-uppdrag"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Underkonsulter</a></li>
+          <li data-admin-only hidden><a href="#las-in-uppdrag"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Läs in nya uppdrag</a></li>
+          <li data-admin-only hidden><a href="#las-in-mejl"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Läs in mejl</a></li>
+        </ol>
+      </li>
+      <li><a href="#profiler">Profiler</a>
+        <ol>
+          <li><a href="#se-profiler">Se profilerna</a></li>
+          <li><a href="#min-profil">Min profil</a></li>
+          <li><a href="#fyll-i-cv">Fyll i från CV</a></li>
+          <li><a href="#komplettera">Komplettera med AI</a></li>
+          <li><a href="#topp-10">Topp 10 uppdrag</a></li>
+          <li data-admin-only hidden><a href="#forvalta-profiler"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Förvalta profiler</a></li>
+          <li data-admin-only hidden><a href="#koppla-konto"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Koppla till konto</a></li>
+          <li data-admin-only hidden><a href="#underkonsulter"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Underkonsulter</a></li>
+        </ol>
+      </li>
+      <li><a href="#radar">Marknadsradar</a></li>
+      <li><a href="#installningar">Inställningar</a></li>
+      <li data-admin-only hidden><a href="#adminpanel"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Adminpanel</a>
+        <ol>
+          <li><a href="#kompetenser">Kompetenser</a></li>
+          <li><a href="#roller-lista">Roller</a></li>
+          <li><a href="#orter-lista">Orter</a></li>
+          <li data-superadmin-only hidden><a href="#importera"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Importera JSON</a></li>
+          <li data-superadmin-only hidden><a href="#handelser"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Händelser</a></li>
+          <li data-superadmin-only hidden><a href="#ai-feedback"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>AI-feedback</a></li>
+          <li data-superadmin-only hidden><a href="#grymtningar"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Grymtningar</a></li>
+          <li data-superadmin-only hidden><a href="#pushnotiser"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Pushnotiser</a></li>
+        </ol>
+      </li>
+      <li><a href="#bra-att-veta">Bra att veta</a></li>
+    </ol>
+  </nav>
+    </aside>
+
+    <div class="hb-content">
+    
+    <section class="card" id="borja-har" aria-labelledby="h-borja">
+      <h2 id="h-borja">Börja här</h2>
+      <p class="tip">Handboken beskriver den fullständiga produkten. Företagsnamn, personexempel, brevlådeadress och källnamn har ersatts med fiktiva uppgifter. Examensdemon använder lokal superadmin, exempeluppdrag och testklienter för AI. Se README för vilka integrationer som kräver en separat driftmiljö.</p>
+      <p class="lead">Trynet samlar konsultuppdrag från flera källor på ett ställe och visar vilka uppdrag som passar Exempelbolagets konsulter. Du loggar in med ditt vanliga Exempelbolaget-konto. Människor bedömer och väljer; AI:n är ett stöd på vägen.</p>
+      <h3 style="margin-top:8px">Jag vill …</h3>
+      <div class="tasks">
+        <a class="task" href="#hitta-uppdrag"><span class="t">Hitta uppdrag som passar oss</span><span class="arrow">→</span></a>
+        <a class="task" href="#bast-match"><span class="t">Se vilka konsulter som matchar ett uppdrag</span><span class="arrow">→</span></a>
+        <a class="task" href="#ai-analys"><span class="t">Få en AI-bedömning av ett uppdrag</span><span class="arrow">→</span></a>
+        <a class="task" href="#min-profil"><span class="t">Skapa eller ändra min profil</span><span class="arrow">→</span></a>
+        <a class="task" href="#topp-10"><span class="t">Se vilka uppdrag som passar mig bäst</span><span class="arrow">→</span></a>
+        <a class="task" href="#lagg-till"><span class="t">Lägga till ett uppdrag jag har hittat</span><span class="arrow">→</span></a>
+        <a class="task" href="#sparade"><span class="t">Spara uppdrag som favoriter</span><span class="arrow">→</span></a>
+        <a class="task" href="#sparade-sokningar"><span class="t">Spara en sökning och öppna den igen</span><span class="arrow">→</span></a>
+        <a class="task" href="#radar"><span class="t">Se vad marknaden efterfrågar</span><span class="arrow">→</span></a>
+        <a class="task" href="#grymta"><span class="t">Tycka till om Trynet</span><span class="arrow">→</span></a>
+        <a class="task" data-admin-only hidden href="#las-in-mejl"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span><span class="t">Läsa in uppdrag från mejl</span><span class="arrow">→</span></a>
+        <a class="task" data-admin-only hidden href="#forvalta-profiler"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span><span class="t">Lägga till eller ändra en kollegas profil</span><span class="arrow">→</span></a>
+        <a class="task" data-admin-only hidden href="#kompetenser"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span><span class="t">Ändra kompetenslistan</span><span class="arrow">→</span></a>
+        <a class="task" data-superadmin-only hidden href="#handelser"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span><span class="t">Se fel och varningar</span><span class="arrow">→</span></a>
+        <a class="task" data-superadmin-only hidden href="#ai-feedback"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span><span class="t">Läsa feedback på AI:n</span><span class="arrow">→</span></a>
+        <a class="task" data-superadmin-only hidden href="#pushnotiser"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span><span class="t">Skicka en notis till alla</span><span class="arrow">→</span></a>
+      </div>
+
+      <div data-admin-only hidden>
+        <h3>Märkena i handboken</h3>
+        <p>Det som bara finns för din roll är märkt, så att du ser vad som är särskilt för dig. Allt omärkt kan alla göra.</p>
+        <div class="role-legend">
+          <div class="role" data-role-card="user"><svg viewBox="0 0 174 176" aria-hidden="true"><use href="#badge-user"/></svg><div><strong>Användare</strong><span>Alla som är inloggade. Omärkt i handboken.</span></div></div>
+          <div class="role" data-role-card="admin"><svg viewBox="0 0 174 176" aria-hidden="true"><use href="#badge-admin"/></svg><div><strong>Admin</strong><span>Kan allt en användare kan, och det som är märkt så här.</span></div></div>
+          <div class="role" data-role-card="superadmin" data-superadmin-only hidden><svg viewBox="0 0 174 176" aria-hidden="true"><use href="#badge-superadmin"/></svg><div><strong>Superadmin</strong><span>Kan allt en admin kan, och det som är märkt med kronan.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="kom-igang" aria-labelledby="h-komigang">
+      <h2 id="h-komigang">Kom igång</h2>
+      <p>Öppna Trynet och logga in med ditt Exempelbolaget-konto. Kommer du inte in, be en admin kontrollera att du har åtkomst.</p>
+
+      <h3 id="menyn">Menyn</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Flik</th><th>Här gör du</th></tr></thead>
+        <tbody>
+          <tr><td>Uppdrag</td><td>Söker bland uppdragen, ser vilka konsulter som matchar och får AI:ns bedömning</td></tr>
+          <tr><td>Profiler</td><td>Ser Exempelbolagets konsulter och deras profiler, och skapar eller ändrar din egen</td></tr>
+          <tr data-admin-only hidden><td><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Adminpanel</td><td>Förvaltar kompetenslistan och rollistan<span data-superadmin-only hidden>, ser fel och varningar, läser feedback och skickar notiser</span></td></tr>
+          <tr><td>Marknadsradar</td><td>Ser vilka roller och kompetenser uppdragen efterfrågar just nu</td></tr>
+          <tr><td>Inställningar</td><td>Ser ditt namn, din e-post och din roll, och loggar ut</td></tr>
+          <tr><td>Bökigt?</td><td>Läser den här handboken, med det som gäller för just dig</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="notiser">Notis-loggan</h3>
+      <p>Loggan uppe till höger, bredvid <span class="ui">Grymta till Trynet</span>, lyser när det finns något nytt. Klicka på den: överst står den senaste versionen av Trynet, till exempel "Version 1.6.1 · 16 nov 2026". Tryck på den för att se vad som är nytt och, under det, de tidigare versionerna, nyast först. Under versionen står de tio senaste notiserna i en egen ruta som går att rulla, till exempel meddelanden till alla. Loggan lyser också när det kommer en ny version. Den slutar lysa när du har öppnat den, och det följer med till andra datorer.</p>
+      <div data-admin-only hidden class="adminbox">
+        <h3><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Notiser om rekommenderade uppdrag</h3>
+        <p>Som admin får du en notis när det dagliga jobbet ger nya bedömningar "Rekommenderas" för en person, till exempel "2 nya uppdrag rekommenderas för Exempelperson (010)", med "(UK)" före namnet för underkonsulter. Länken <span class="ui">Visa i Profiler</span> öppnar profilen med topp 10 utfällt.</p>
+      </div>
+      <div data-superadmin-only hidden class="adminbox">
+        <h3><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Dina egna notiser</h3>
+        <p>Som superadmin får du också notiser som ingen annan ser:</p>
+        <ul class="plain">
+          <li>när någon skriver en kommentar på en AI-analys (vem och vilket uppdrag, med länk till AI-feedback, aldrig själva texten),</li>
+          <li>när någon skapar eller uppdaterar sin egen profil,</li>
+          <li>när någon skickar ett meddelande med Grymta till Trynet (bara vem, med länk till Grymtningar),</li>
+          <li>när ett nytt fel eller en ny varning dyker upp i Händelser, med länk dit. Högst en notis per sorts fel och källa och dygn.</li>
+        </ul>
+        <p>Den som orsakade notisen får den inte som oläst.</p>
+      </div>
+
+      <h3 id="grymta">Grymta till Trynet</h3>
+      <p>Har du en åsikt, ett förbättringsförslag eller bara ett grymt? Tryck på <span class="ui">Grymta till Trynet</span> uppe till höger, skriv ditt meddelande (högst 2 000 tecken) och tryck <span class="ui">Skicka</span>. Meddelandet går till Trynets ansvariga, sparas med ditt namn och kan inte ändras efteråt.</p>
+
+      <h3 id="hjalpen">Frågetecknen</h3>
+      <p>På Uppdrag, Profiler<span data-admin-only hidden> och Adminpanelen</span> finns ett frågetecken. Klicka på det för en kort hjälptext om sidan. Den stängs med samma klick, med Esc eller med ett klick utanför.<span data-admin-only hidden> Som admin ser du också en del "För admin" i hjälptexten.</span></p>
+    </section>
+
+    <section class="card" id="uppdrag" aria-labelledby="h-uppdrag">
+      <h2 id="h-uppdrag">Uppdrag</h2>
+      <p>Här finns alla uppdrag Trynet har hittat. Webbkällorna läses in automatiskt var sjätte timme, och raden under rubriken visar när uppdrag senast lästes in, hur många källor det finns och hur många uppdrag.</p>
+
+      <h3 id="hitta-uppdrag">Hitta uppdrag</h3>
+      <p>Listan uppdateras direkt när du ändrar något; det finns ingen Sök-knapp.</p>
+      <ul class="plain">
+        <li><strong>Fritextsök:</strong> skriv i fältet överst. Trynet söker i titel, ort, uppdragsgivare och annonstext. Versaler och accenter spelar ingen roll ("Malmo" hittar Malmö), delar av ord räcker, och alla ord måste finnas. Sökningen gäller alla uppdrag från de valda källorna, oavsett vilka kompetenser som är valda.</li>
+        <li><strong>Kompetenser:</strong> tryck på knappen <span class="ui">Kompetenser</span> och välj vilka av Trynets kompetenser som ska ge träff. <span class="ui">Välj alla</span> och <span class="ui">Välj inga</span> gör det på en gång.</li>
+        <li><strong>Källor:</strong> tryck på knappen <span class="ui">Källor</span> och välj vilka källor som visas, till exempel DemoSourceA, DemoSourceB, DemoSourceJ eller Manuellt.</li>
+        <li><strong>Ort:</strong> tryck på knappen <span class="ui">Ort</span> och välj en eller flera orter. Bara orter som finns bland uppdragen visas, med antal. Väljer du ett län, till exempel Västra Götalands län, kommer alla orter i länet med. Samma ort kan stå på många sätt i annonserna; Göteborg, Gbg och Lindholmen räknas alla som Göteborg. <span class="ui">Distans</span> och <span class="ui">Hybrid</span> är egna val, och hybrid räknas inte som distans. <span class="ui">Ort saknas</span> och <span class="ui">Annan ort</span> visar uppdrag utan ort eller med en ort som Trynet inte känner igen. <span class="ui">Alla orter</span> tar bort valet. Orten påverkar aldrig antalet matchande kompetenser, men AI-analysen väger in den.</li>
+        <li><strong>Annonser utan träff:</strong> uppdrag som inte nämner någon av Trynets kompetenser är dolda från början. Välj <span class="ui">Visa</span> för att ta med dem eller <span class="ui">Visa endast</span> för att bara se dem. Antalet står framför rullistan, utom när du söker med fritext eller tittar i Favoriter.</li>
+        <li><strong>Siffrorna i panelerna</strong> under Kompetenser, Källor och Ort, och siffran framför "annonser utan träff", räknas med de andra filtren du har valt men inte med panelens egna val. De visar alltså hur många uppdrag du får om du väljer till något i samma panel. Siffran på knappen, till exempel "Källor (2/12)", är hur många du har valt av hur många som finns.</li>
+        <li><strong>Sortera:</strong> klicka på en kolumnrubrik, till exempel Datum, Pris eller Bäst match. Klicka igen för att vända ordningen.</li>
+        <li><strong>Pris:</strong> kolumnen Pris visar priset som annonsen anger, till exempel "max 950 kr/h", "800–950 kr/h" eller "ca 900 kr/h". "Enligt annons" betyder att annonsen nämner pris men inget belopp, till exempel "enligt avtal", och "–" att det inte står något pris. Håll pekaren över priset för att se texten i annonsen. Sorterar du på Pris kommer kronor per timme först, sedan andra belopp som euro eller dagpris (de räknas inte om), sedan "Enligt annons" och sist uppdrag utan pris. Priset läses ut av Trynets AI efter inläsningen, så ett nytt uppdrag kan stå utan pris en stund.</li>
+        <li><strong>Läs annonsen:</strong> klicka på titeln, så fälls annonsen ut i Trynet. Överst står länken <span class="ui">Öppna annonsen ↗</span> till annonsen hos källan. Har Trynet inte annonstexten, till exempel för de flesta uppdrag från DemoSourceE, går titeln direkt till källan.</li>
+      </ul>
+
+      <h3 id="bast-match">Bäst match</h3>
+      <p>Varje konsult mat§demosourceb med sina kompetenser mot uppdragets text. Siffran i kolumnen <span class="ui">Bäst match</span> visar hur många kompetenser den bäst matchade konsulten har gemensamt med uppdraget.</p>
+      <ol class="steps">
+        <li><div>Klicka på siffran. Raden fälls ut med konsulterna, till exempel "Exempelperson (010)" och "5 kompetenser".</div></li>
+        <li><div>Klicka på en konsult för att se vilka kompetenser som matchade, till exempel "Java, Azure".</div></li>
+      </ol>
+      <p>Står det "–" går uppdraget inte att bedöma, oftast för att annonstexten saknas hos oss. Då står det "Kan inte bedömas – annonsen finns hos källan". Ort påverkar aldrig antalet matchande kompetenser.</p>
+
+      <h3 id="ai-analys">Analysera med AI</h3>
+      <p>I den utfällda raden finns knappen <span class="ui">Analysera med AI</span>. Trynets AI läser hela uppdraget och profilerna för de bäst matchade konsulterna och gör en samlad bedömning, med en motivering per konsult. Först bedöms kompetens och erfarenhet, sedan ort: uppdragets ort jämförs med konsultens bostadsort och hur realistisk pendlingen är. Ett långt avstånd kan som mest göra <span class="ui">Rekommenderas</span> till <span class="ui">Kanske</span>, aldrig till <span class="ui">Ej lämplig</span>. Vid distans, hybrid med få dagar på plats eller när orten saknas spelar den liten eller ingen roll. Har orten påverkat står det i motiveringen.</p>
+      <p><span class="verdict v-yes">Rekommenderas</span> <span class="verdict v-maybe">Kanske</span> <span class="verdict v-no">Ej lämplig</span></p>
+      <ul class="plain">
+        <li>Analysen sparas. Trycker någon igen visas samma analys ("Analys från 5 nov kl. 14.03") så länge uppdraget och profilerna, också orterna, är oförändrade. Har något ändrats görs en ny.</li>
+        <li><strong>Tummarna:</strong> tryck 👍 <span class="ui">Håller med AI:n</span> eller 👎 <span class="ui">Håller inte med AI:n</span> för varje konsult. Tummarna är dina egna; ingen annan ser vad du har valt.</li>
+        <li><strong>Kommentar:</strong> skriv i rutan "Lämna gärna synpunkter på Trynets analys" och spara. Utveckla gärna varför du håller med eller inte och kom med förbättringsförslag. Kommentaren försvinner från rutan när den är sparad; den läses av Trynets ansvariga och används för att förbättra AI:n.</li>
+        <li>Räcker underlaget inte för en bedömning står det "AI:n avstår" med skälet.</li>
+        <li>AI:n är ett stöd. Det är alltid en människa som bedömer och bestämmer.</li>
+      </ul>
+
+      <h3 id="sparade">Favoriter</h3>
+      <p>Tryck på stjärnan ☆ på ett uppdrags rad för att göra det till favorit; den blir då fylld ★. Tryck igen för att ta bort det. <span class="ui">★ Favoriter</span> till höger om filtren visar bara dina favoriter, och siffran är hur många du har. Knappen är markerad så länge du tittar på favoriterna; tryck igen för att se alla uppdrag. Favoriterna är dina egna, och en favorit finns kvar där även när uppdraget har försvunnit ur den vanliga listan.</p>
+
+      <h3 id="sparade-sokningar">Sparade sökningar</h3>
+      <p>Du kan spara en sökning med allt du har valt: fritexten, kompetenserna, källorna, orterna, Annonser utan träff och sorteringen<span data-admin-only hidden>, och som admin även kandidaten och Inkludera underkonsulter</span>.</p>
+      <ol class="steps">
+        <li><div>Tryck <span class="ui">Spara den här sökningen</span> till höger om filtren.</div></li>
+        <li><div>Skriv ett namn om du vill och tryck <span class="ui">Spara</span>. Utan namn visas en kort beskrivning av sökningen, till exempel "”java” · 3 kompetenser".</div></li>
+        <li><div>Tryck <span class="ui">Sparade sökningar</span> och klicka på en sökning för att öppna den igen. Papperskorgen bredvid tar bort den.</div></li>
+      </ol>
+      <p>Sökningarna är dina egna och följer med till andra datorer. Har du valt alla kompetenser eller alla källor kommer nya kompetenser och källor också med när du öppnar sökningen. Du kan spara högst 50.</p>
+
+      <h3 id="lagg-till">Lägg till uppdrag</h3>
+      <p>Har du hittat ett uppdrag som inte finns i Trynet kan du lägga till det själv.</p>
+      <ol class="steps">
+        <li><div>Tryck <span class="ui">Lägg till uppdrag</span>.</div></li>
+        <li><div>Klistra in länken till annonsen och tryck <span class="ui">Lägg till</span>. Trynet läser titel och annonstext från sidan.</div></li>
+        <li><div>Går sidan inte att läsa, eller är det en sajt Trynet inte får hämta från, ber Trynet dig fylla i <span class="ui">Titel</span> och klistra in <span class="ui">Annonsen</span>.</div></li>
+        <li><div>Klicka på <span class="ui">Visa uppdrag</span> i raden som visas, så hamnar du på uppdraget i listan.</div></li>
+      </ol>
+      <p>Uppdraget får källan Manuellt och mat§demosourceb och kan analyseras som alla andra. Samma länk kan inte läggas till två gånger. Ett tillagt uppdrag går inte att ändra eller ta bort.</p>
+
+      <h3 id="doljs">Varför försvinner uppdrag?</h3>
+      <p>Inga uppdrag raderas, men gamla döljs:</p>
+      <ul class="plain">
+        <li>uppdrag från sajterna när källan inte har visat dem på 5 dygn,</li>
+        <li>uppdrag från mejl 14 dagar efter det senaste mejlet om uppdraget,</li>
+        <li>manuellt tillagda uppdrag 30 dagar efter att de lades till.</li>
+      </ul>
+      <p>Är uppdraget en favorit finns det kvar under <span class="ui">Favoriter</span>.</p>
+
+      <div class="adminbox" data-admin-only hidden>
+        <h3 id="kandidatfilter"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Rullistan Kandidat</h3>
+        <p>Välj en konsult i rullistan <span class="ui">Kandidat</span>. Då visas bara uppdrag där konsulten har minst en matchande kompetens, och siffran i Bäst match gäller den konsulten. Filtret fungerar tillsammans med de andra filtren och i Favoriter. Välj <span class="ui">Alla kandidater</span> för att gå tillbaka.</p>
+
+        <h3 id="underkonsulter-uppdrag"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Inkludera underkonsulter</h3>
+        <p>Kryssrutan <span class="ui">Inkludera underkonsulter</span> är av från början. Kryssa i den för att ta med underkonsulter i Bäst match, kompetensmatchningen och AI-analysen. De är märkta "(UK)" i kandidatlistan. Väljer du en underkonsult i rullistan Kandidat kryssas rutan i automatiskt.</p>
+
+        <h3 id="las-in-uppdrag"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Läs in nya uppdrag</h3>
+        <p>Hämtar från alla webbkällor direkt, utan att vänta på nästa automatiska hämtning. Listan läses om när hämtningen är klar. Misslyckas en källa står det vilken, och de andra källorna läses in ändå.</p>
+
+        <h3 id="las-in-mejl"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Läs in mejl</h3>
+        <p>Läser nya mejl i brevlådan uppdrag@exempelbolaget.invalid och gör uppdrag av dem. Du måste själv ha åtkomst till den delade brevlådan.</p>
+        <ul class="plain">
+          <li>Trynet läser först med de inbyggda tolkarna för DemoSourceJ och DemoSourceK. Saknas tolkare, eller hittas inget uppdrag, läser AI:n mejlet.</li>
+          <li>Hela annonsen sparas, med kontaktuppgifter och pris. Länkar öppnas inte, bilagor läses inte, och ingenting ändras i brevlådan.</li>
+          <li>Resultatraden visar hur många mejl som blev uppdrag, mejl utan uppdrag, mejl som inte kunde tolkas och mejl där hela annonsen inte fanns ("Sparade – men mejlet hade inte hela annonsen"), med en förklaring.</li>
+          <li>Högst 50 mejl läses per tryck. Väntar fler, tryck igen.</li>
+          <li>Mejl som inte kunde tolkas provas igen vid nästa tryck, i upp till 14 dagar.</li>
+          <li>Har inloggningen mot Microsoft 365 gått ut försöker Trynet först logga in dig igen automatiskt. Står det ändå "Logga ut och in igen": logga ut under Inställningar och in igen, och tryck på nytt.</li>
+          <li>Kontrollera särskilt resultatet när en ny mäklare eller ett nytt utskicksformat dyker upp.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="profiler" aria-labelledby="h-profiler">
+      <h2 id="h-profiler">Profiler</h2>
+      <p>Här finns Exempelbolagets konsulter och deras profiler: namn, konsult-ID (till exempel 010), bostadsort, kompetenser, arbetslivserfarenhet, utbildning, certifikat och fritext. Det är profilerna som mat§demosourceb mot uppdragen.</p>
+
+      <h3 id="se-profiler">Se profilerna</h3>
+      <p>Till vänster står listan med namn och konsult-ID. Sök i <span class="ui">Sök namn eller konsult-ID</span> och klicka på ett namn, så visas profilen till höger: namn och konsult-ID överst, sedan topp 10 och profilen i två kolumner. Tomma delar visar "—".<span data-admin-only hidden> Som admin kan du kryssa i <span class="ui">Visa även inaktiva</span>; de är märkta "Inaktiv" i listan.</span></p>
+      <p>I mobilen visas antingen listan eller profilen. Tryck <span class="ui">← Tillbaka till listan</span> för att komma tillbaka.</p>
+
+      <h3 id="min-profil">Min profil</h3>
+      <p>Du kan skapa och ändra din egen profil. Den är kopplad till ditt konto.</p>
+      <ol class="steps">
+        <li><div>Tryck <span class="ui">Skapa min profil</span>. Har du redan en profil visar <span class="ui">Min profil</span> den; tryck där <span class="ui">Redigera</span> för att ändra den.<span data-admin-only hidden> Som admin hittar du din profil i listan när du har en.</span></div></li>
+        <li><div>Fyll i namn och <span class="ui">Bostadsort</span>, till exempel Göteborg. Medan du skriver föreslår Trynet orter ur ortlistan, men du kan skriva vilken ort som helst.</div></li>
+        <li><div>Välj kompetenser: sök i <span class="ui">Sök kompetens eller synonym</span>, kryssa i och tryck <span class="ui">Klar</span>. Finns kompetensen inte, tryck <span class="ui">Lägg till "…"</span>; den läggs till för alla när du sparar.</div></li>
+        <li><div>Lägg till arbetslivserfarenhet, utbildning och certifikat med <span class="ui">+ Lägg till</span> under listan. Varje post står på en rad; pennan ändrar den på samma ställe och soptunnan tar bort den. En erfarenhet har titel, företag, från och till (eller Pågår), och längden räknas ut åt dig.</div></li>
+        <li><div>Skriv det som inte passar någon annanstans i <span class="ui">Fritext</span>, till exempel språk.</div></li>
+        <li><div>Tryck <span class="ui">Spara</span>. Då visas profilen igen. <span class="ui">← Tillbaka</span> lämnar formuläret utan att spara.</div></li>
+      </ol>
+      <div class="tip"><p>Finns det redan en profil för dig som du inte kan ändra, be en admin koppla den till ditt konto i stället för att skapa en ny.</p></div>
+      <p>Du kan inte inaktivera din egen profil. Har en admin inaktiverat den står det "Din profil är inaktiv", och då går den inte att ändra.</p>
+
+      <h3 id="fyll-i-cv">Fyll i från CV</h3>
+      <p>När du skapar din profil kan du trycka <span class="ui">Fyll i från CV</span> och välja ditt CV (PDF eller Word, högst 10 MB). AI:n läser CV:t och fyller i formuläret, också <span class="ui">Bostadsort</span> när den står i CV:t, och en pratbubbla från Trynet berättar vad den gjorde och vad den var osäker på. Granska allt och tryck <span class="ui">Spara</span>. CV:t sparas aldrig, och e-post, telefonnummer och personnummer tas bort innan AI:n läser det.</p>
+
+      <h3 id="komplettera">Komplettera profilen med AI</h3>
+      <p>När du redigerar en befintlig profil finns raden <span class="ui">Komplettera med AI ▸</span> överst. Tryck på den för att fälla ut den. Förslagen utgår från den sparade profilen.</p>
+      <ul class="plain">
+        <li><strong>Föreslå kompetenser</strong> läser profilen och föreslår kompetenser ur Trynets lista.</li>
+        <li><strong>Komplettera från CV eller text</strong>: fäll ut den, välj ett CV (PDF eller Word, högst 10 MB) eller klistra in text, till exempel en arbetsbeskrivning, och tryck <span class="ui">Föreslå tillägg</span>.</li>
+      </ul>
+      <p>Varje förslag har en motivering och är märkt "Stöds av underlaget" eller "Behöver bekräftas". Inget är markerat från början. Markera det som stämmer, tryck <span class="ui">Lägg till valda i formuläret</span> och sedan <span class="ui">Spara</span>. Inget tas bort eller ersätts, och det du redan har skrivit står kvar.</p>
+
+      <h3 id="topp-10">Topp 10 uppdrag</h3>
+      <p>När du visar din profil står "Topp 10 uppdrag" överst: de tio uppdrag från de senaste 30 dagarna där du har flest matchande kompetenser. Bara aktiva profiler har en topp 10.<span data-admin-only hidden> Som admin ser du topp 10 för alla profiler, också underkonsulter.</span></p>
+      <ul class="plain">
+        <li>Klicka på rubriken <span class="ui">Topp 10 uppdrag</span> för att fälla ihop eller fälla ut delen. Webbläsaren kommer ihåg ditt val. Bredvid rubriken står hur många uppdrag som rekommenderas, till exempel "3 rekommenderas".</li>
+        <li>Varje uppdrag är en rad med titel, AI:ns bedömning ("–" när det inte finns någon analys), antal matchande kompetenser, källa och datum. Uppdrag som rekommenderas har ljusgrön bakgrund.</li>
+        <li>Klicka på en rad för att fälla ut den: motiveringen, vilka kompetenser som matchar, <span class="ui">Annonsen ↗</span>, datumet för analysen och 👍 👎 💬. Tryck 💬 för att skriva en kommentar.</li>
+        <li>Saknar några uppdrag en analys finns knappen <span class="ui">Analysera med AI (N)</span>, där N är antalet. Den ger AI:ns bedömning av varje uppdrag för just dig, och raderna fylls i allt eftersom svaren kommer.</li>
+        <li>Varje vardagsmorgon analyserar Trynet automatiskt de uppdrag i topp 10 som har minst 4 matchande kompetenser, så analyserna finns ofta redan när du tittar.</li>
+        <li>Dina enskilda analyser ser bara du<span data-user-only hidden> och Trynets admins</span><span data-admin-only hidden> och admins</span>.</li>
+      </ul>
+
+      <div class="adminbox" data-admin-only hidden>
+        <h3 id="forvalta-profiler"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Förvalta profiler</h3>
+        <ul class="plain">
+          <li><strong>Ny profil:</strong> tryck <span class="ui">+ Ny profil</span>. Fyll i själv eller tryck <span class="ui">Fyll i från CV</span>. Konsult-ID skapas automatiskt och ändras aldrig.</li>
+          <li><strong>Ändra:</strong> välj profilen i listan och tryck <span class="ui">Redigera</span>. Formuläret får hela bredden. Lämnar du utan att spara frågar Trynet om du vill <span class="ui">Lämna</span> eller <span class="ui">Stanna kvar</span>.</li>
+          <li><strong>Inaktivera:</strong> kryssa ur <span class="ui">Aktiv kandidat</span> och spara. Profilen mat§demosourceb inte längre men finns kvar. Profiler raderas aldrig.</li>
+          <li><strong>Synonymer:</strong> står en sökt kompetens som synonym kan du göra den till en egen kompetens med <span class="ui">Gör … till egen kompetens</span>.</li>
+          <li>Har någon annan sparat profilen medan du ändrade får du välja <span class="ui">Läs in senaste profilen</span> innan du sparar igen.</li>
+        </ul>
+
+        <h3 id="koppla-konto"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Koppla en profil till ett konto</h3>
+        <p>Under <span class="ui">Redigera</span> finns rullistan <span class="ui">Konto</span> med alla som har loggat in i Trynet. Välj personen och tryck <span class="ui">Spara koppling</span>. Då kan personen själv ändra profilen under Min profil. Ett konto kan ha en profil.</p>
+
+        <h3 id="underkonsulter"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Underkonsulter</h3>
+        <p>Underkonsulter ligger under fliken <span class="ui">Underkonsulter</span> ovanför listan, bredvid <span class="ui">Interna</span>, och syns bara för admin och superadmin. Välj <span class="ui">Kandidattyp</span> i formuläret. En underkonsult kan inte kopplas till ett konto; ska en intern profil bli underkonsult, ta först bort kontokopplingen.</p>
+      </div>
+    </section>
+
+    <section class="card" id="radar" aria-labelledby="h-radar">
+      <h2 id="h-radar">Marknadsradar</h2>
+      <p>Här ser du hur efterfrågan på roller och kompetenser förändras: hur många uppdrag som efterfrågat dem de senaste 30 dagarna jämfört med de 30 dagarna innan. Den bygger bara på uppdragen, aldrig på konsulterna.</p>
+      <ul class="plain">
+        <li><strong>Roller</strong> och <strong>Kompetenser</strong> är två flikar. Bredvid flikarna står hur många uppdrag jämförelsen bygger på.</li>
+        <li>Klicka på en kolumnrubrik (Senaste 30 dagarna, 30 dagarna innan, Förändring eller namnet) för att sortera. Klicka igen för att vända ordningen. Rubrikraden ligger kvar överst när du rullar.</li>
+        <li>Under Roller ser du också de vanligaste kompetenserna för varje roll. Knappen <span class="ui">Titlar utan roll</span> till höger fäller ut titlarna på uppdrag som inte fick någon roll.</li>
+        <li>Roller läses bara ur uppdragets titel. Ett uppdrag räknas om det har en roll ur rollistan eller minst två kompetenser.</li>
+      </ul>
+      <p data-admin-only hidden><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Rollerna och deras synonymer ändras under <a href="#roller-lista">Adminpanel → Roller</a>. En ändring slår igenom i radarn direkt, även bakåt i tiden.</p>
+    </section>
+
+    <section class="card" id="installningar" aria-labelledby="h-inst">
+      <h2 id="h-inst">Inställningar</h2>
+      <p>Här ser du ditt namn, din e-post och din roll i Trynet. Här finns också <span class="ui">Logga ut</span>.</p>
+    </section>
+
+    <section class="card adminzone" id="adminpanel" data-admin-only hidden aria-labelledby="h-adminpanel">
+      <h2 id="h-adminpanel"><span class="badge admin"><svg viewBox="0 0 174 176"><use href="#badge-admin"/></svg></span>Adminpanel</h2>
+      <p>Adminpanelen har flikar, en i taget. Ändringar slår igenom direkt för alla. Kompetenser, Roller och Orter är täta listor med en rad per post: namnet, de första synonymerna och datumet för senaste ändringen. Sökfältet, <span class="ui">Lägg till</span> och menyn <span class="ui">⋯</span> ligger fast överst när du rullar. Klicka på en rad för att fälla ut den; där ändrar du namnet och synonymerna och ser vem som ändrade senast. En rad är utfälld åt gången. Finns ett namn eller en synonym redan säger felet var, och <span class="ui">Visa</span> fäller ut den raden.</p>
+
+      <h3 id="kompetenser">Kompetenser</h3>
+      <p>Kompetenserna är de ord Trynet letar efter i uppdragen. De används för att markera och filtrera uppdrag och för den första automatiska matchningen mot konsulterna.</p>
+      <ul class="plain">
+        <li><strong>Lägg till:</strong> tryck <span class="ui">Lägg till</span>, skriv kompetensen och tryck <span class="ui">Lägg till term</span>.</li>
+        <li><strong>Synonymer:</strong> lägg till andra namn för samma sak i fältet <span class="ui">Ny synonym</span> på den utfällda raden. En synonym hör bara till en kompetens. Svenska sammansatta ord hittas inte automatiskt, så lägg till dem som synonymer.</li>
+        <li><strong>Slå ihop:</strong> välj en annan kompetens under <span class="ui">Slå ihop</span> på den utfällda raden och tryck <span class="ui">Slå ihop med…</span>. Den andra kompetensen blir en synonym till den här, dess synonymer följer med och konsulterna som har den får den här. Innan något sparas ser du hur många profiler som berörs och om någon synonym försvinner. En skiftlägeskänslig kompetens kan inte slås ihop med en som inte är det.</li>
+        <li><strong>Finns namnet redan:</strong> när du lägger till en synonym som redan är en annan kompetens kan du trycka <span class="ui">Slå ihop</span> direkt, och är den en synonym till en annan kompetens <span class="ui">Flytta synonymen hit</span>.</li>
+        <li><strong>Gör till egen kompetens:</strong> tryck <span class="ui">↗</span> på en synonym. Konsulterna har kvar kompetensen som synonymen hörde till.</li>
+        <li><strong>Skiftlägeskänslig:</strong> kryssa i bara för korta förkortningar som måste skrivas med versaler, till exempel AD. De är märkta <span class="ui">Aa</span> i listan.</li>
+        <li><strong>Ändra och ta bort:</strong> pennan fäller ut raden för att byta namn, soptunnan tar bort. En kompetens som någon konsult har kan inte tas bort.</li>
+        <li><strong>Exportera JSON</strong> under <span class="ui">⋯</span> sparar en kopia av hela listan.</li>
+      </ul>
+
+      <h3 id="roller-lista">Roller</h3>
+      <p>Rollerna används för att mäta trender i marknadsradarn. Lägg gärna till fler roller som är relevanta för oss.</p>
+      <ul class="plain">
+        <li>Rollerna står under sitt område. Områdena är ihopfällda; klicka på ett område för att se rollerna. När du söker fälls områdena med träffar ut.</li>
+        <li><strong>Lägg till</strong> en roll och välj ett av de befintliga områdena.</li>
+        <li>Byt namn och område och lägg till och ta bort synonymer på den utfällda raden, och ta bort en roll med soptunnan.</li>
+        <li>Ändringarna slår igenom i marknadsradarn direkt, även bakåt i tiden.</li>
+        <li><strong>Exportera JSON</strong> under <span class="ui">⋯</span> sparar en kopia av listan.</li>
+      </ul>
+
+      <h3 id="orter-lista">Orter</h3>
+      <p>Orterna används i filtret Ort på Uppdrag. Listan började med SCB:s 21 län och 290 kommuner, Distans och Hybrid.</p>
+      <ul class="plain">
+        <li>Orterna står under sitt län. Länen är ihopfällda; klicka på ett län för att se orterna. När du söker fälls länen med träffar ut. Länet självt är märkt <span class="ui">län</span>.</li>
+        <li><strong>Synonymer:</strong> lägg till andra sätt att skriva samma ort på den utfällda raden, till exempel Gbg eller Lindholmen Science Park för Göteborg. En synonym hör bara till en ort.</li>
+        <li><strong>Lägg till</strong> en ort som inte är en kommun, till exempel en utländsk stad. Välj län, eller Inget län.</li>
+        <li><strong>Orter som inte känns igen</strong> är ihopfälld och visar ortsfälten i uppdragen som ingen ort träffar, med antal. Lägg till dem som synonym eller ny ort; ändringen slår igenom i filtret direkt.</li>
+        <li>Län, Distans och Hybrid kan döpas om och få synonymer men inte tas bort. En ort kan tas bort med soptunnan.</li>
+        <li><strong>Exportera JSON</strong> under <span class="ui">⋯</span> sparar en kopia av listan.</li>
+      </ul>
+
+      <div class="adminbox" data-superadmin-only hidden>
+        <h3 id="importera"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Importera JSON</h3>
+        <p>Läser in en kompetenslista i samma format som exporten. Enklast är att exportera, ändra i filen och importera igen.</p>
+        <ol class="steps">
+          <li><div>Tryck <span class="ui">⋯</span> och <span class="ui">Importera JSON</span> under Kompetenser och välj filen.</div></li>
+          <li><div>Granska förhandsvisningen. Ingenting är sparat än. En rad med ID ändrar den befintliga kompetensen (kandidaternas kopplingar följer med vid namnbyte), en rad utan ID blir en ny, och synonymerna ersätts med filens.</div></li>
+          <li><div>Kompetenser som saknas i filen tas bara bort om du kryssar för dem; konsulter som har dem förlorar dem. Står en saknad kompetens som synonym till en annan i filen slås de ihop, och konsulterna får den som finns kvar.</div></li>
+          <li><div>Bekräfta. Allt sparas på en gång, eller ingenting om filen har fel. Raden "Senaste import" visar vem som importerade, när och hur mycket.</div></li>
+        </ol>
+
+        <h3 id="handelser"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Händelser</h3>
+        <p>Fliken <span class="ui">Superadmin</span> i Adminpanelen har underflikarna Händelser, AI-feedback, Grymtningar och Pushnotiser.</p>
+        <p>Händelser visar alla fel och varningar i Trynet på lättläst svenska, så att du inte behöver gå till Grafana: annonssidor som inte gick att läsa (med orsak, till exempel "sidan finns inte (404)"), källor som inte gav några uppdrag eller misslyckades flera gånger i rad, mejl som inte kunde tolkas helt, AI-anrop som misslyckades och de dagliga analyserna.</p>
+        <ul class="plain">
+          <li><strong>En rad per fel:</strong> samma fel står på en rad med antal gånger och senaste tid, nyast först. En röd punkt är ett fel, en gul en varning.</li>
+          <li><strong>Utfälld rad:</strong> klicka för att se första och senaste gången och länkar till uppdraget, annonsen, profilen eller mejlets ämne och avsändare.</li>
+          <li><strong>Sedd och Åtgärdad:</strong> markera raden när du har sett den eller rättat felet. Ett åtgärdat fel som kommer tillbaka blir nytt igen, och du får en ny notis.</li>
+          <li><strong>Filter:</strong> välj typ (Källor, Mejl, AI, Dagliga analyser, Listor och start, Övrigt) och Öppna, Åtgärdade eller Alla.</li>
+        </ul>
+        <p>Inga mejltexter, annonstexter, AI-svar eller felmeddelanden sparas, bara vad som hände. Raderna sparas i 90 dagar efter senaste gången.</p>
+
+        <h3 id="ai-feedback"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>AI-feedback</h3>
+        <p>Visar de AI-analyser som någon har kommenterat eller tummat, nyast först. Filtrera på <span class="ui">Alla</span>, <span class="ui">Kommentarer</span>, 👍 eller 👎. Klicka på ett uppdrag för att se länken till annonsen, kommentarerna med namn och AI:ns bedömning av varje konsult med vem som tummat. Analyser från topp 10 är märkta "Enskild". AI:n läser aldrig feedbacken själv.</p>
+
+        <h3 id="grymtningar"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Grymtningar</h3>
+        <p>Visar meddelandena som skickats med Grymta till Trynet, nyast först: en rad per meddelande med början av texten, namn och datum. Klicka på raden för att läsa hela meddelandet. Bara läsning.</p>
+
+        <h3 id="pushnotiser"><span class="badge superadmin"><svg viewBox="0 0 174 176"><use href="#badge-superadmin"/></svg></span>Pushnotiser</h3>
+        <p>Skickar en notis till alla inloggade. Den syns i notis-loggan, som lyser tills var och en har öppnat den.</p>
+        <ol class="steps">
+          <li><div>Tryck <span class="ui">Skicka ut notis</span> och skriv texten (högst 500 tecken).</div></li>
+          <li><div>Välj <span class="ui">Skicka direkt</span> eller <span class="ui">Schemalägg</span> med datum och klockslag.</div></li>
+          <li><div>Tryck <span class="ui">Skicka</span>.</div></li>
+        </ol>
+        <p>Historiken under knappen har en rad per notis med typ, början av texten och datum. Klicka på raden för att läsa hela texten och se när den visades och av vem. En planerad notis kan ändras (pennan) och tas bort (soptunnan) tills den har visats; en utskickad kan bara tas bort. Historiken visar också versionerna av Trynet, som inte ändras här.</p>
+      </div>
+    </section>
+
+    <section class="card" id="bra-att-veta" aria-labelledby="h-bra">
+      <h2 id="h-bra">Bra att veta</h2>
+      <ul class="plain">
+        <li><strong>AI:n bestämmer ingenting.</strong> Den är en första gallring. Trynet skickar aldrig in kandidater någonstans.</li>
+        <li><strong>Vad AI:n får se:</strong> uppdragets text och ort och konsulternas profiler med namn och bostadsort. E-post, telefonnummer och personnummer tas bort först.</li>
+        <li><strong>CV sparas aldrig.</strong> Ett CV du laddar upp läses och glöms.</li>
+        <li><strong>Dina favoriter och tummar är dina egna.</strong> Profilerna är gemensamma för alla på Exempelbolaget.</li>
+        <li><strong>Kommentarer och grymtningar</strong> läses av Trynets ansvariga, aldrig av AI:n.</li>
+        <li><strong>Uppdrag raderas aldrig</strong>, de döljs när de blir gamla.</li>
+        <li><strong>Hittar du ett fel eller har en idé?</strong> <a href="#grymta">Grymta till Trynet</a>.</li>
+      </ul>
+    </section>
+    </div>
+    </div>
+  </main>
+  </div>
+
+  <script src="faro-init.js"></script>
+  <script src="session.js"></script>
+  <script src="notice.js"></script>
+  <script src="grymta.js"></script>
+  <script src="handbok.js"></script>
+</body>
+</html>

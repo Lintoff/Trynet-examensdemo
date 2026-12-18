@@ -1,0 +1,1773 @@
+/* Trynets utseende: mörkgrön header med ett stort, tonat tryne
+   och radarvågor utan ring, innehåll i vita kort som lyfts upp över headern, och raka hörn överallt. */
+:root {
+  --header-bg: #103F2C;
+  --page-bg: #F4F8F5;
+  --filter-bg: #F4F8F5;
+  --filter-border: #C3DDCC;
+  --ink: #12241B;
+  --ink-muted: #4F6B5C;
+  --ink-muted-2: #3E5A4B;
+  --accent: #0F7A4D;
+  --accent-hover: #0A5636;
+  --accent-soft: #E3F5EB;
+  --nav-active-bg: #8FE3B8;
+  --nav-muted: #DDF2E6;
+  --surface: #FFFFFF;
+  --row-border: #E3EDE6;
+  --chip-border: #C3DDCC;
+  --expanded-bg: #F1F8F4;
+  --header-text: #F3FBF6;
+  --header-muted: #BFE0CE;
+  --danger: #A83A34;
+  --card-shadow: 0 1px 2px rgba(16, 63, 44, 0.08), 0 8px 24px rgba(16, 63, 44, 0.08);
+  --page-max: 1280px;
+  --page-pad: 32px;
+}
+
+* { box-sizing: border-box; }
+
+/* hidden-attributet ska alltid dölja, även när en klass sätter egen display (flex, grid …) —
+   annars syns t.ex. "Visa bortvalda kandidater" före klick. !important så att ingen senare
+   regel kan slå ut det. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 15px;
+  background: var(--page-bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Header: menyraden, sidans rubrik och trynet med radarvågor i bakgrunden. */
+.app-header {
+  position: relative;
+  overflow: hidden;
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding-bottom: 88px;
+}
+.header-snout {
+  position: absolute;
+  right: 2%;
+  top: -140px;
+  width: 640px;
+  height: 640px;
+  pointer-events: none;
+}
+.app-header-bar {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 20px var(--page-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 40px; height: 40px; }
+.brand-name { font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: var(--header-text); }
+/* Radbryts på smala skärmar (390 px), så att sidan inte går att rulla i sidled. */
+.app-nav { display: flex; gap: 2px; flex-wrap: wrap; }
+.app-nav-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--nav-muted);
+  text-decoration: none;
+  padding: 10px 16px;
+}
+.app-nav-link:hover { color: var(--header-text); background: rgba(243, 251, 246, 0.08); }
+.app-nav-link--active,
+.app-nav-link--active:hover {
+  font-weight: 600;
+  color: var(--header-bg);
+  background: var(--nav-active-bg);
+}
+.app-nav-link[aria-disabled="true"] { cursor: default; }
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.app-header-feedback {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--header-text);
+  text-decoration: none;
+  padding: 10px 16px;
+  border: 1px solid rgba(243, 251, 246, 0.4);
+}
+button.app-header-feedback { background: none; font-family: inherit; cursor: pointer; }
+.app-header-feedback:hover { color: var(--header-text); background: rgba(243, 251, 246, 0.08); }
+.app-header-feedback[hidden] { display: none; }
+.app-header-title {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 28px var(--page-pad) 0;
+}
+.page-title {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--header-text);
+}
+.app-header-stats {
+  margin-top: 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--header-muted);
+}
+.test-banner {
+  padding: 8px 28px;
+  background: #FFE7A3;
+  color: #4A3A00;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid #E8C865;
+}
+.test-banner[hidden] { display: none; }
+
+/* Sidans innehåll lyfts upp över headerns nederkant. */
+.page {
+  position: relative;
+  width: 100%;
+  max-width: var(--page-max);
+  margin: -56px auto 0;
+  padding: 0 var(--page-pad) 48px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.page-card, .table-area.page-card {
+  flex-grow: 0;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  padding: 28px;
+}
+
+/* Filterfältet: ett vitt kort. */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px 20px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--row-border);
+}
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.filter-group-actions {
+  display: flex;
+  gap: 12px;
+}
+.link-btn {
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--chip-border);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+
+.filter-group--keywords { position: relative; }
+.filter-group--search { flex: 0 1 320px; min-width: 0; }
+/* Uppdragssidans filterkort: sökfältet och knapparna på första raden, övriga filter under en linje. */
+.filter-bar:has(.filter-group--search) > * { order: 3; }
+.filter-bar:has(.filter-group--search) > .filter-group--search { order: 0; flex: 1 1 320px; }
+.filter-bar:has(.filter-group--search) > .filter-actions { order: 1; margin-left: 0; }
+.filter-bar:has(.filter-group--search)::before { content: ""; order: 2; flex-basis: 100%; height: 1px; background: var(--row-border); }
+.filter-bar:has(.filter-group--search) > .filter-divider { display: none; }
+/* Lägg till uppdrag: panelen direkt under knapparna, över hela kortets bredd. */
+.filter-bar:has(.filter-group--search) > .add-panel { order: 1; flex-basis: 100%; }
+.filter-bar:has(.filter-group--search) > .filter-group--unmatched { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.btn-keyword-toggle,
+.btn-saved-toggle,
+.btn-refresh {
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--chip-border);
+  padding: 0 16px;
+  cursor: pointer;
+}
+.btn-keyword-toggle { display: flex; align-items: center; gap: 8px; }
+.btn-refresh { color: var(--accent-hover); }
+.btn-keyword-toggle:hover,
+.btn-saved-toggle:hover,
+.btn-refresh:hover { background: var(--expanded-bg); border-color: var(--accent); }
+.btn-keyword-toggle[aria-expanded="true"] {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+.btn-saved-toggle[aria-pressed="true"],
+.btn-saved-toggle[aria-pressed="true"]:hover { background: var(--header-bg); color: var(--header-text); border-color: var(--header-bg); }
+.btn-refresh:disabled { opacity: 0.6; cursor: default; }
+.keyword-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.keyword-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  max-height: 340px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1.5px solid var(--chip-border);
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(16, 63, 44, 0.18);
+  z-index: 20;
+}
+/* Favoriter och sparade sökningar till höger om filtren, små och diskreta. */
+.filter-personal { display: flex; align-items: center; gap: 6px 14px; margin-left: auto; flex-wrap: wrap; }
+.personal-item { position: relative; }
+.personal-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent-hover); background: none; border: 1px solid transparent; padding: 4px 8px; cursor: pointer; }
+.personal-btn:hover { border-color: var(--chip-border); background: var(--expanded-bg); }
+.personal-btn[aria-pressed="true"], .personal-btn[aria-pressed="true"]:hover { background: var(--header-bg); color: var(--header-text); border-color: var(--header-bg); }
+.personal-btn[aria-expanded="true"] { border-color: var(--accent); background: var(--expanded-bg); }
+.personal-link { text-decoration: underline; text-decoration-color: var(--chip-border); text-underline-offset: 3px; }
+.personal-btn span { font-family: 'Space Mono', monospace; font-weight: 400; font-size: 12px; }
+.personal-panel { left: auto; right: 0; width: 360px; }
+/* Sparade sökningar: formuläret och listan i rutorna under knapparna. */
+.search-save-form { display: grid; gap: 6px; margin-bottom: 12px; font-size: 14px; }
+.search-save-form label { font-weight: 600; }
+.search-save-form input { font: inherit; padding: 8px 10px; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--ink); }
+.search-save-form input:focus { border-color: var(--accent); outline: none; }
+.search-save-preview { margin: 0; font-size: 13px; color: var(--ink-muted); overflow-wrap: anywhere; }
+.search-save-error { margin: 0; font-size: 13px; color: var(--danger); }
+.search-save-actions { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+.searches-list { list-style: none; margin: 0; padding: 0; }
+.searches-item { display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid var(--row-border); }
+.searches-item:first-child { border-top: 0; }
+.searches-open { flex: 1; min-width: 0; padding: 9px 4px; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.searches-open:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.searches-remove { flex: none; min-width: 36px; min-height: 36px; background: none; border: 0; cursor: pointer; font-size: 15px; }
+.searches-remove:hover { background: var(--expanded-bg); }
+.searches-empty { margin: 0; font-size: 14px; color: var(--ink-muted); }
+/* Smal skärm: panelerna (Sökningar, Kompetenser, Källor) står direkt under sin knapp men tar filterkortets
+   bredd, så att de inte går utanför skärmen när knappen hamnat till höger. */
+@media (max-width: 720px) {
+  .filter-bar--help { position: relative; }
+  .filter-bar--help .filter-group--keywords { position: static; display: block; }
+  .filter-bar--help .keyword-panel { top: auto; left: 16px; right: 16px; width: auto; max-width: none; }
+  /* Favoriter och sparade sökningar på en egen rad under filtren. */
+  .filter-personal { flex-basis: 100%; margin-left: 0; }
+  .filter-bar--help .personal-item { position: static; }
+}
+.keyword-search {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--chip-border);
+  background: #FAFCFB;
+  color: var(--ink);
+}
+.keyword-search:focus { border-color: var(--accent); outline: none; }
+.filter-bar .keyword-search { margin-bottom: 0; }
+.keyword-group { margin-bottom: 10px; }
+.keyword-group:last-child { margin-bottom: 0; }
+.keyword-group-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+/* Överst i panelen, ovanför sökrutan. */
+.keyword-panel-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--row-border);
+}
+.chip {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid var(--chip-border);
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink-muted-2);
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border-color: var(--accent);
+}
+.chip[aria-pressed="true"]::before { content: "✓ "; }
+.filter-group--unmatched {
+  gap: 4px;
+}
+.unmatched-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-muted-2);
+  cursor: pointer;
+  min-height: 32px;
+}
+.unmatched-toggle input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+/* display: flex ovan slår annars ut hidden-attributet (kryssrutorna för matchningsgruppen). */
+.unmatched-toggle[hidden] { display: none; }
+/* Ett långt kandidatnamn i rullistan får inte göra sidan bredare än skärmen (390 px): raden och
+   rullistan krymper till kortets bredd, och namnet klipps i den stängda rullistan. */
+.filter-group--unmatched { min-width: 0; max-width: 100%; }
+.candidate-filter { max-width: 100%; min-width: 0; }
+.candidate-filter select { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; }
+.candidate-filter select, .unmatched-mode select { font: inherit; font-size: 14px; min-height: 32px; padding: 0 6px; border: 1.5px solid var(--chip-border); border-radius: 0; background: var(--surface); color: var(--ink); max-width: 100%; }
+.candidate-filter select:focus, .unmatched-mode select:focus { border-color: var(--accent); outline: none; }
+.filter-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btn-run {
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 44px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  padding: 0 24px;
+  cursor: pointer;
+}
+.btn-run:hover { background: var(--accent-hover); }
+
+.result-count {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.table-area {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.status-message {
+  font-size: 14px;
+  color: var(--ink-muted-2);
+  background: var(--surface);
+  border: 1px solid var(--row-border);
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.status-message.error { color: var(--danger); border-left-color: var(--danger); }
+/* "Visa uppdrag" efter Lägg till uppdrag: en länk, ingen knapp. */
+.status-link {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--chip-border);
+  text-underline-offset: 3px;
+}
+.status-link:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+/* Raden som "Visa uppdrag" gick till: designens gröna färger, raka hörn. */
+.row-highlight { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+.row-highlight:focus { outline: 2px solid var(--accent); }
+.add-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--expanded-bg);
+  border: 1px solid var(--row-border);
+  min-width: 0;
+}
+.add-paste:not([hidden]) { display: flex; flex-direction: column; gap: 12px; }
+.add-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.add-field .keyword-search { width: 100%; margin: 0; font-weight: 400; }
+.add-field textarea {
+  font: inherit; font-size: 15px; font-weight: 400; width: 100%; min-height: 220px; padding: 10px 12px;
+  border: 1.5px solid var(--chip-border); border-radius: 0; background: var(--surface); color: var(--ink); resize: vertical;
+}
+.add-field textarea:focus { border-color: var(--accent); outline: none; }
+.add-reason, .add-error { margin: 0; font-size: 14px; }
+.add-reason { color: var(--ink-muted-2); }
+.add-error { color: var(--danger); }
+.add-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+/* Resultatet av "Läs in mejl": ämne och förklaring för mejl som inte kunde tolkas eller inte hade hela annonsen. */
+.status-message p { margin: 6px 0 2px; }
+.status-message ul { margin: 0; padding-left: 18px; }
+.status-message li { overflow-wrap: anywhere; }
+
+/* Uppdragslistan. */
+.table-header {
+  display: grid;
+  grid-template-columns: 1fr 150px 150px 120px 90px 120px;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--filter-bg);
+  border: 1px solid var(--row-border);
+  border-bottom: 2px solid var(--header-bg);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.th-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-height: 44px;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.th-sort:hover { color: var(--ink); }
+.th-sort--right { justify-content: flex-end; margin-left: auto; }
+.th-sort::after { content: "\2195"; opacity: 0.35; font-size: 11px; }
+.th-sort.sort-asc, .th-sort.sort-desc { color: var(--accent); }
+.th-sort.sort-asc::after { content: "\2191"; opacity: 1; }
+.th-sort.sort-desc::after { content: "\2193"; opacity: 1; }
+.table-body {
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+/* Listan ritas om vid varje filterklick. Rader utanför skärmen läggs inte ut
+   och målas inte förrän de rullas fram, så att omritningen går fort också med över tusen uppdrag. */
+.table-body > [data-id] { content-visibility: auto; contain-intrinsic-size: auto 60px; }
+
+.row-line {
+  display: grid;
+  grid-template-columns: 1fr 150px 150px 120px 90px 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--row-border);
+}
+/* Stjärnan i första kolumnen, titeln bredvid och de träffade kompetenserna under titeln. */
+.row-title {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: center;
+  font-size: 15.5px;
+  font-weight: 600;
+  min-width: 0;
+}
+.row-title > a,
+.row-title > .row-title-toggle { overflow-wrap: anywhere; }
+.row-title a { color: inherit; text-decoration: none; }
+.row-title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* Favoriter: stjärnan på varje rad och knappen Sparade uppdrag i filterfältet. */
+.btn-star {
+  grid-row: 1 / span 3;
+  align-self: start;
+  width: 32px;
+  height: 32px;
+  margin: -4px 0 0 -6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.btn-star[aria-pressed="true"] { color: var(--accent); }
+.btn-star:hover { color: var(--accent-hover); }
+.btn-star:disabled { opacity: 0.5; cursor: wait; }
+.row-unseen {
+  grid-column: 2;
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted-2);
+  background: var(--expanded-bg);
+  border: 1px solid var(--chip-border);
+  padding: 2px 8px;
+}
+/* Uppdrag utan länk (mejluppdrag): titeln fäller ut annonsen under raden. */
+.row-title-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+}
+.row-title-toggle::after { content: " \25BE"; color: var(--ink-muted); font-weight: 400; }
+.row-title-toggle[aria-expanded="true"]::after { content: " \25B4"; }
+.row-title-toggle:hover, .row-title-toggle[aria-expanded="true"] { color: var(--accent); }
+/* Länken till källan överst i den utfällda annonsen. */
+.row-description-link { display: inline-block; margin: 2px 0 10px; font-weight: 600; white-space: normal; }
+.row-description {
+  padding: 4px 20px 18px 62px;
+  border-bottom: 1px solid var(--row-border);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-muted-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-width: calc(80ch + 82px);
+}
+.row-terms {
+  grid-column: 2;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.row-location, .row-source {
+  font-size: 14px;
+  color: var(--ink-muted-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-source { display: flex; align-items: center; gap: 8px; }
+.row-source::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; background: var(--accent); }
+/* Priset ur annonsen. "Enligt annons" och "–" i grått. */
+.row-price { font-size: 14px; font-weight: 600; color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+.row-price--muted { font-weight: 400; color: var(--ink-muted); }
+.row-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+.row-match { text-align: right; }
+.btn-match {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 36px;
+  background: var(--surface);
+  color: var(--accent-hover);
+  border: 1.5px solid var(--accent);
+  padding: 0 16px;
+  cursor: pointer;
+}
+.btn-match:hover { background: var(--accent); color: #FFFFFF; }
+.match-none { font-family: 'Space Mono', monospace; color: var(--ink-muted); padding: 0 16px; }
+
+/* Matchningen under raden. */
+.row-expanded {
+  margin: 0 20px 16px 62px;
+  padding: 16px 20px;
+  background: var(--expanded-bg);
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+  color: var(--ink-muted-2);
+}
+.match-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.match-result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  background: var(--surface);
+  padding: 10px 14px;
+}
+.match-result-row:hover,
+.match-result-row:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.match-result-name { font-weight: 600; color: var(--ink); }
+.match-result-score {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  color: var(--accent-hover);
+  white-space: nowrap;
+}
+
+/* De matchande kompetenserna per kandidat. Enkel toggle-ruta. */
+.match-explanation {
+  margin: 0 0 6px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--row-border);
+  font-size: 13px;
+}
+.match-explanation ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.match-explanation li {
+  font-family: 'Space Mono', monospace;
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+/* "Analysera med AI" och svaret. */
+.ai-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--row-border);
+}
+.btn-ai-analyze {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  background: var(--header-bg);
+  color: var(--header-text);
+  border: none;
+  padding: 0 18px;
+  cursor: pointer;
+}
+.btn-ai-analyze:hover { background: var(--accent-hover); }
+.btn-ai-analyze:disabled { background: var(--row-border); color: var(--ink-muted); cursor: default; }
+.ai-result { margin-top: 12px; }
+.ai-candidate-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* display: flex ovan slår annars ut hidden-attributet ("Visa bortvalda kandidater"). */
+.ai-candidate-list[hidden] { display: none; }
+.ai-candidate-item {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--row-border);
+}
+.ai-candidate-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ai-candidate-name { font-weight: 600; color: var(--ink); }
+/* Feedback på AI-analysen: tummar per kandidat och en kommentar per analys. */
+.ai-candidate-head-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ai-rating { display: inline-flex; align-items: center; gap: 4px; }
+.ai-rating-btn { font-size: 15px; line-height: 1; min-width: 36px; min-height: 36px; background: var(--surface); border: 1.5px solid var(--row-border); padding: 0 8px; cursor: pointer; filter: grayscale(1); opacity: 0.7; }
+.ai-rating-btn[aria-pressed="true"] { filter: none; opacity: 1; border-color: var(--accent); background: var(--expanded-bg); }
+.ai-rating-btn:disabled { cursor: default; }
+.ai-rating-error { font-size: 12.5px; color: var(--danger); }
+.ai-comment { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.ai-comment label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.ai-comment textarea { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1.5px solid var(--chip-border); resize: vertical; }
+.ai-comment textarea:focus { border-color: var(--accent); outline: none; }
+.ai-comment-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ai-feedback-status { font-size: 12.5px; color: var(--ink-muted); }
+.ai-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.ai-tag-recommended { background: #D7F0E2; color: var(--accent-hover); }
+.ai-tag-possible { background: #FBF3DC; color: #7A5F14; }
+.ai-tag-abstain { background: #F4E4E2; color: var(--danger); }
+.ai-candidate-rationale { margin: 6px 0 0 0; color: var(--ink-muted-2); line-height: 1.5; }
+.ai-candidate-detail { margin-top: 4px; font-size: 13px; color: var(--ink-muted); }
+.ai-abstain-banner {
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  background: #FBF3DC;
+  border-left: 3px solid #C9A33A;
+  color: #7A5F14;
+}
+.match-zero-count { margin-top: 8px; font-size: 13px; color: var(--ink-muted); }
+.ai-rejected-toggle { margin-top: 8px; }
+.ai-footer { margin-top: 10px; font-size: 12.5px; color: var(--ink-muted); }
+.ai-fake-notice { color: #7A5F14; }
+
+/* Fliken AI-feedback i Adminpanelen: en smal lista med en rad per
+   uppdrag, som fälls ut med kommentaren och en kort rad per kandidat. Inga rutor runt kandidaterna. */
+.fb-stats { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 14px; color: var(--ink-muted); padding: 4px 0 12px; }
+.fb-stats[hidden] { display: none; }
+.fb-stats b { color: var(--ink); font-family: 'Space Mono', monospace; font-weight: 700; }
+.fb-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.fb-filter button { min-height: 34px; padding: 0 12px; border: 1.5px solid var(--chip-border); background: var(--surface); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--ink); }
+.fb-filter button[aria-pressed=true] { background: var(--header-bg); border-color: var(--header-bg); color: #F3FBF6; }
+.fb-filter button:focus-visible, .fb-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fb-list { background: var(--surface); box-shadow: var(--card-shadow); }
+.fb-list[hidden] { display: none; }
+.fb-row { border-top: 1px solid var(--chip-border); }
+.fb-row:first-child { border-top: 0; }
+.fb-head { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; min-height: 46px; padding: 0 16px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--ink); }
+.fb-row--open .fb-head { background: var(--expanded-bg); }
+.fb-chev { color: var(--accent); font-size: 12px; }
+.fb-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-badges { display: flex; gap: 12px; font-size: 13.5px; color: var(--ink-muted); white-space: nowrap; }
+.fb-badges .c { color: var(--accent-hover); font-weight: 700; }
+.fb-date { font-size: 13px; color: var(--ink-muted); white-space: nowrap; min-width: 52px; text-align: right; }
+.fb-body { padding: 8px 16px 14px 42px; font-size: 14px; }
+.fb-body[hidden] { display: none; }
+.fb-meta { font-size: 12.5px; color: var(--ink-muted); margin: 0 0 8px; overflow-wrap: anywhere; }
+.fb-meta a { font-weight: 600; }
+.fb-comment { margin: 0 0 10px; padding: 8px 12px; background: var(--expanded-bg); border-left: 3px solid var(--accent); line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb-comment small { display: block; margin-top: 4px; color: var(--ink-muted); font-size: 12.5px; white-space: normal; }
+.fb-cand { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 6px 0; border-top: 1px solid #E3EDE6; }
+.fb-cand:first-of-type { border-top: 0; }
+.fb-cname { font-weight: 600; overflow-wrap: anywhere; }
+.fb-cname span { font-weight: 400; color: var(--ink-muted); }
+.fb-tag { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; margin-left: 8px; background: #FFF6D6; color: #7A5B00; white-space: nowrap; }
+.fb-tag--no { background: #FCE4E4; color: #9B2C2C; }
+.fb-tag--yes { background: #DDF2E6; color: #0A5636; }
+.fb-thumbs { font-size: 13px; color: var(--ink-muted); text-align: right; }
+.fb-thumbs span { display: block; white-space: nowrap; }
+.fb-why { grid-column: 1 / -1; color: var(--ink-muted); font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .fb-head { grid-template-columns: 14px minmax(0, 1fr) auto; }
+  .fb-date { display: none; }
+  .fb-body { padding-left: 16px; }
+  .fb-filter { margin-left: 0; }
+}
+
+.align-right { text-align: right; }
+
+/* Adminpanelen: Kompetenslista och Rollista. */
+.vocab-add-term {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+.vocab-add-term input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--chip-border);
+}
+.vocab-add-term input[type="text"]:focus { border-color: var(--accent); outline: none; }
+.vocab-unknown {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+.vocab-unknown-heading { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+.vocab-unknown-help { margin: 0 0 6px; font-size: 14px; color: var(--ink-muted-2); }
+.vocab-unknown-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.vocab-unknown-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 6px 0;
+  border-top: 1px solid var(--row-border);
+}
+.sync-actions { margin: 8px 0; }
+.btn-run:disabled { opacity: 0.6; cursor: default; }
+.sync-approval { margin: 6px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sync-reminder { margin: 4px 0; font-size: 14px; font-weight: 600; }
+.vocab-unknown-none { font-size: 14px; color: var(--ink-muted); }
+.vocab-row {
+  background: var(--surface);
+  border-left: 3px solid transparent;
+  box-shadow: 0 1px 2px rgba(16, 63, 44, 0.08);
+  padding: 14px 18px;
+  margin-bottom: 6px;
+}
+.vocab-row:hover { border-left-color: var(--accent); }
+.vocab-row-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.vocab-row-name {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 180px;
+}
+.vocab-row-case {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted-2);
+  white-space: nowrap;
+}
+.vocab-row-case input { accent-color: var(--accent); }
+.vocab-row-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-family: 'Space Mono', monospace;
+}
+.vocab-row-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+.vocab-row-actions .btn-refresh { min-height: 36px; padding: 0 14px; }
+.vocab-row-synonyms {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--row-border);
+}
+.vocab-row-synonyms .chip { cursor: default; }
+.chip-with-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip-remove {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.chip-remove:hover { color: var(--danger); }
+.vocab-edit-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vocab-edit-form input[type="text"] {
+  font: inherit;
+  font-size: 15px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1.5px solid var(--chip-border);
+  min-width: 200px;
+}
+.vocab-usage-note {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.admin-tabs { gap: 8px; }
+.admin-tabs .btn-saved-toggle { min-width: 160px; }
+.vocab-add-term select, .vocab-edit-form select {
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid var(--chip-border);
+  border-radius: 0;
+  background: var(--surface);
+  max-width: 100%;
+}
+/* Kompetenser, Roller och Orter som kompakta listor: verktygsraden ligger fast
+   överst, en tät rad per post som fälls ut, grupper som fälls ihop. */
+.al-content:not([hidden]) { display: flex; flex-direction: column; gap: 12px; }
+.al-sticky { position: sticky; top: 0; z-index: 6; display: block; padding: 10px 12px; }
+.al-toolbar { display: flex; align-items: center; gap: 8px; }
+.al-toolbar .admin-search { flex: 1 1 auto; width: auto; min-width: 0; min-height: 40px; }
+.al-toolbar .btn-run { flex: none; min-height: 40px; padding: 0 18px; }
+.admin-more { position: relative; flex: none; }
+.admin-more-btn { width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--accent-hover); font: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
+.admin-more-btn:hover, .admin-more-btn[aria-expanded="true"] { background: var(--expanded-bg); border-color: var(--accent); }
+.admin-more-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 180px; padding: 4px 0; background: var(--surface); border: 1.5px solid var(--chip-border); box-shadow: 0 8px 24px rgba(16, 63, 44, 0.18); }
+.admin-more-menu button { display: block; width: 100%; padding: 9px 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; white-space: nowrap; }
+.admin-more-menu button:hover { background: var(--expanded-bg); color: var(--accent-hover); }
+.admin-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--row-border); }
+.admin-add .keyword-search { flex: 1 1 200px; width: auto; min-width: 0; min-height: 40px; margin: 0; }
+.admin-add select {
+  font: inherit; font-size: 15px; min-height: 40px; padding: 0 10px; max-width: 100%;
+  border: 1.5px solid var(--chip-border); border-radius: 0; background: var(--surface);
+  flex: 0 1 290px; min-width: 0;
+}
+.admin-add .btn-run { flex: none; min-height: 40px; padding: 0 18px; }
+.admin-add .vocab-row-case, .admin-add .link-btn { flex: none; }
+.al-sticky .status-message { margin: 8px 0 0; padding: 8px 12px; }
+.al-content > .vocab-last-import { margin: 0; }
+
+.al-card { background: var(--surface); box-shadow: var(--card-shadow); }
+.al-rows { list-style: none; margin: 0; padding: 0; }
+.al-row { border-bottom: 1px solid var(--row-border); }
+.al-row:last-child { border-bottom: 0; }
+.al-head { display: flex; align-items: center; }
+.al-toggle {
+  flex: 1; min-width: 0; display: grid; grid-template-columns: 12px minmax(140px, 260px) minmax(0, 1fr) 100px;
+  gap: 12px; align-items: baseline; padding: 7px 8px 7px 12px; border: 0; background: none;
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.al-head:hover, .al-row.open .al-head { background: var(--expanded-bg); }
+.al-chevron { display: inline-block; color: var(--accent); font-size: 12px; transition: transform .15s; }
+.al-toggle[aria-expanded="true"] .al-chevron, .al-group-head[aria-expanded="true"] .al-chevron { transform: rotate(90deg); }
+.al-name { font-weight: 600; overflow-wrap: anywhere; }
+.al-mark { display: inline-block; margin-left: 6px; padding: 0 4px; border: 1px solid var(--chip-border); font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 400; line-height: 16px; color: var(--ink-muted-2); vertical-align: 1px; }
+.al-syn { font-size: 14px; color: var(--ink-muted-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-updated { font-size: 13px; color: var(--ink-muted); white-space: nowrap; text-align: right; }
+.al-icons { flex: none; display: flex; gap: 2px; width: 70px; padding-right: 8px; }
+.al-icons .admin-icon-btn { width: 30px; height: 30px; margin: 0; border-color: transparent; background: none; color: var(--ink-muted-2); }
+.al-icons .admin-icon-btn svg { width: 16px; height: 16px; }
+.al-icons .admin-icon-btn:hover { border-color: var(--chip-border); background: var(--accent-soft); color: var(--accent-hover); }
+.al-body { padding: 4px 16px 12px 32px; background: var(--expanded-bg); }
+.al-body-inner { display: flex; flex-direction: column; gap: 10px; }
+.al-body .vocab-edit-form { gap: 8px 12px; }
+.al-body .vocab-edit-form input[type="text"] { flex: 0 1 260px; min-width: 0; min-height: 40px; background: var(--surface); }
+.al-body .vocab-edit-form select { min-height: 40px; }
+.al-body .vocab-edit-form .btn-run, .al-body .vocab-edit-form .btn-refresh { min-height: 40px; padding: 0 16px; }
+.al-synonyms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.al-label { font-size: 14px; font-weight: 600; margin-right: 4px; }
+.al-chips { display: contents; }
+.al-none { font-size: 14px; color: var(--ink-muted); }
+.admin-synonym {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px;
+  background: var(--surface); border: 1px solid var(--chip-border); font-size: 14px;
+}
+.al-syn-add { display: inline-flex; gap: 6px; flex: 0 1 auto; min-width: 0; }
+.al-syn-input { font: inherit; font-size: 14px; min-height: 32px; padding: 0 8px; width: 170px; min-width: 0; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--ink); }
+.al-syn-input:focus { border-color: var(--accent); outline: none; }
+.al-syn-add .btn-refresh { min-height: 32px; padding: 0 10px; font-size: 14px; }
+/* Slå ihop med… i den utfällda kompetensraden, och ↗ (Gör till egen kompetens) på synonymerna. */
+.al-merge { align-items: center; }
+.al-merge-input { width: 220px; }
+.chip-promote { font-size: 14px; }
+.chip-promote:hover { color: var(--accent); }
+.al-updated-full { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.al-empty { margin: 0; padding: 14px 16px; }
+.al-card .sr-only, .admin-tabs .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Grupperna (område, län): ihopfällda från början, antalet i rubriken. */
+.al-group + .al-group { border-top: 1px solid var(--row-border); }
+.al-group-head {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 0; background: var(--surface);
+  font: inherit; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--accent-hover); text-align: left; cursor: pointer;
+}
+.al-group-head:hover { background: var(--expanded-bg); }
+.al-group-count { font-family: 'Space Mono', monospace; font-weight: 400; letter-spacing: 0; color: var(--ink-muted); }
+.al-group .al-rows { border-top: 1px solid var(--row-border); }
+
+/* Orter som inte känns igen: ihopfälld, med antal, som en grupprubrik. */
+.al-unrecognized { background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; }
+.al-unrecognized summary { padding: 9px 12px; cursor: pointer; color: var(--accent-hover); font-weight: 600; }
+.al-unrecognized summary:hover { background: var(--expanded-bg); }
+.al-unrecognized ul { margin: 0; padding: 4px 16px 10px 32px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.admin-icon-btn {
+  width: 40px; height: 40px; margin-left: 4px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--accent); cursor: pointer; vertical-align: middle;
+}
+.admin-icon-btn svg { width: 18px; height: 18px; }
+.admin-icon-btn:hover { background: var(--expanded-bg); border-color: var(--accent); }
+.admin-empty { color: var(--ink-muted); }
+
+@media (max-width: 720px) {
+  .al-sticky { padding: 8px; }
+  .al-toolbar .btn-run { padding: 0 12px; }
+  /* Namnet på första raden, synonymerna och datumet under. */
+  .al-toggle { grid-template-columns: 12px minmax(0, 1fr) auto; row-gap: 1px; padding-left: 8px; }
+  .al-name { grid-column: 2 / -1; }
+  .al-syn { grid-column: 2; grid-row: 2; }
+  .al-updated { grid-column: 3; grid-row: 2; }
+  .al-body { padding: 4px 10px 12px 14px; }
+  .al-body .vocab-edit-form input[type="text"] { flex: 1 1 100%; }
+  .al-syn-add { flex: 1 1 100%; }
+  .al-syn-input { flex: 1; width: auto; }
+  .al-merge { flex-wrap: wrap; }
+  .al-merge .al-label { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .al-chevron { transition: none; } }
+/* Adminpanelens två sektioner: sökfältet och listan står med samma mellanrum som resten av sidan. */
+[data-admin-panel] { display: flex; flex-direction: column; gap: 20px; }
+
+/* Profiler: smal lista till vänster, den valda profilen till höger. */
+.candidate-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 20px 0; }
+.profile-toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 0 0 16px; }
+.profile-tabs { display: flex; border: 1px solid var(--chip-border); }
+.profile-tabs button { border: 0; background: var(--surface); padding: 7px 14px; color: var(--ink-muted-2); font: inherit; font-weight: 500; cursor: pointer; }
+.profile-tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+.profile-toolbar .profile-search { flex: 1 1 200px; min-width: 0; max-width: 320px; width: auto; margin: 0; }
+.profile-show-inactive { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.profile-show-inactive input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.profile-spacer { flex: 1; }
+.profile-layout { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); border: 1px solid var(--row-border); }
+.profile-list { border-right: 1px solid var(--row-border); max-height: 72vh; overflow-y: auto; overscroll-behavior: contain; }
+.profile-list:focus { outline: none; }
+.profile-list-empty { padding: 16px; margin: 0; color: var(--ink-muted); }
+.profile-row { display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--row-border); border-left: 3px solid transparent; background: var(--surface); padding: 7px 10px; color: var(--ink); font: inherit; cursor: pointer; }
+.profile-row:hover { background: var(--expanded-bg); }
+.profile-row[aria-current="true"] { background: var(--accent-soft); border-left-color: var(--accent); }
+.profile-row-name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-row .candidate-id { font-size: 12px; }
+.profile-inactive { font-size: 12px; color: var(--danger); }
+.profile-detail { min-width: 0; padding: 14px 18px 22px; }
+.profile-placeholder { color: var(--ink-muted); padding: 40px 0; margin: 0; text-align: center; }
+.profile-back { display: none; margin-bottom: 12px; }
+.profile-back-editor { display: inline-block; margin-bottom: 12px; }
+.profile-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--row-border); }
+.profile-head-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.profile-head h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.profile-note { margin: 12px 0 0; color: var(--ink-muted); }
+.profile-content { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; font-size: 14px; }
+.profile-part { margin-top: 14px; min-width: 0; }
+.profile-part h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.profile-part h3 + * { margin-top: 0; }
+.profile-part p { margin: 0; overflow-wrap: anywhere; }
+.profile-part p + h3, .profile-part ul + h3 { margin-top: 12px; }
+.profile-lines { margin: 0; padding: 0; list-style: none; }
+.profile-lines li { padding: 3px 0; border-bottom: 1px solid var(--row-border); overflow-wrap: anywhere; }
+.profile-lines li:last-child { border-bottom: 0; }
+.profile-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.profile-chips span { border: 1px solid var(--chip-border); padding: 1px 7px; font-size: 13px; background: var(--surface); }
+.candidate-details-free { white-space: pre-wrap; }
+.leave-warning { margin-top: 14px; padding: 12px 14px; border: 1.5px solid #E8C865; background: #FFF6D8; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.leave-warning[hidden] { display: none; }
+.leave-warning span { flex: 1 1 220px; }
+
+/* Topp 10: täta rader, de som rekommenderas sticker ut. */
+.top10 { margin-top: 14px; }
+.top10-head { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.top10-toggle { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; color: var(--ink); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+.top10-chevron { display: inline-block; width: 12px; color: var(--accent); transition: transform .15s; }
+.top10-toggle[aria-expanded="false"] .top10-chevron { transform: rotate(-90deg); }
+.top10-note { font-size: 13px; color: var(--ink-muted); }
+.top10-analyze { margin-left: auto; }
+.top10-body { margin-top: 8px; font-size: 14px; }
+.top10-body[hidden] { display: none; }
+.top10-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--row-border); }
+.t10-row { border-bottom: 1px solid var(--row-border); }
+.t10-head { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 100px minmax(0, 170px); gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: var(--surface); padding: 5px 6px; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.t10-head:hover, .t10-row.open .t10-head { background: var(--expanded-bg); }
+.t10-chevron { color: var(--accent); font-size: 9px; transition: transform .15s; }
+.t10-row.open .t10-chevron { transform: rotate(90deg); }
+.t10-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t10-count { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--ink-muted-2); text-align: right; white-space: nowrap; }
+.t10-source { font-size: 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t10-tag { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 1px 5px; white-space: nowrap; justify-self: start; opacity: .8; }
+.t10-tag--rec { background: #D7F0E2; color: var(--accent-hover); }
+.t10-tag--possible { background: #FBF3DC; color: #7A5F14; }
+.t10-tag--abstain { background: #F4E4E2; color: var(--danger); }
+.t10-tag--none, .t10-tag--busy { background: transparent; font-weight: 400; padding-inline: 0; }
+.t10-tag--none { color: var(--ink-muted); }
+.t10-tag--busy { color: var(--accent); }
+.t10-row.is-rec .t10-head, .t10-row.is-rec .t10-body { background: #E6F6EC; box-shadow: inset 4px 0 0 var(--accent); }
+.t10-row.is-rec .t10-head:hover, .t10-row.is-rec.open .t10-head { background: #D9F1E2; }
+.t10-row.is-rec .t10-title { color: var(--accent-hover); font-weight: 700; }
+.t10-row.is-rec .t10-tag--rec { background: var(--accent); color: #fff; opacity: 1; }
+.t10-error { padding: 0 6px 6px 26px; font-size: 13px; }
+.t10-body { padding: 2px 6px 8px 26px; background: var(--expanded-bg); font-size: 13.5px; }
+.t10-body[hidden] { display: none; }
+.t10-rationale { margin: 0 0 4px; color: var(--ink); line-height: 1.45; max-width: 80ch; }
+.t10-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12.5px; color: var(--ink-muted); }
+.t10-skills { flex: 1 1 260px; min-width: 0; }
+.t10-foot a { white-space: nowrap; }
+.t10-date { cursor: help; }
+.t10-icons { display: inline-flex; align-items: center; }
+.t10-icons .ai-rating { display: inline-flex; align-items: center; gap: 0; margin: 0; }
+.t10-icons .ai-rating-btn { border: 1px solid transparent; background: none; padding: 0 5px; min-width: 0; min-height: 0; font-size: 14px; line-height: 22px; filter: grayscale(1); opacity: .7; cursor: pointer; }
+.t10-icons .ai-rating-btn:hover { opacity: 1; filter: none; }
+.t10-icons .ai-rating-btn[aria-pressed="true"] { filter: none; opacity: 1; border-color: var(--accent); background: var(--surface); }
+.t10-body .ai-comment { margin-top: 6px; }
+.t10-body .ai-comment[hidden] { display: none; }
+.t10-body .ai-fake-notice { margin: 4px 0 0; }
+
+@media (max-width: 820px) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr); }
+  .profile-list { border-right: 0; max-height: none; }
+  .profile-layout.showing-detail .profile-list { display: none; }
+  .profile-layout:not(.showing-detail) .profile-detail { display: none; }
+  .profile-back { display: inline-block; }
+  .profile-detail { padding: 14px; }
+  .profile-content { grid-template-columns: minmax(0, 1fr); }
+  .profile-toolbar .profile-search { max-width: none; }
+  /* Topp 10 i två rader: titeln, sedan etikett, antal och källa. */
+  .t10-head { grid-template-columns: 10px auto auto minmax(0, 1fr); row-gap: 2px; }
+  .t10-title { white-space: normal; grid-column: 2 / -1; overflow-wrap: anywhere; }
+  .t10-head .t10-tag { grid-column: 2; grid-row: 2; }
+  .t10-count { grid-column: 3; grid-row: 2; text-align: left; }
+  .t10-source { grid-column: 4; grid-row: 2; }
+  .t10-body, .t10-error { padding-left: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .top10-chevron, .t10-chevron { transition: none; } }
+.candidate-id { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--ink-muted-2); overflow-wrap: anywhere; }
+.candidate-editor { background: var(--expanded-bg); padding: 24px; border-top: 3px solid var(--header-bg); }
+.candidate-editor h2 { margin: 0 0 4px; font-size: 22px; }
+.candidate-editor fieldset { border: 0; padding: 0; min-width: 0; }
+.candidate-editor label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 14px; }
+.candidate-editor input:not([type=checkbox]), .candidate-editor textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--chip-border); background: var(--surface); font: inherit; }
+.candidate-editor input:not([type=checkbox]):focus, .candidate-editor textarea:focus { border-color: var(--accent); outline: none; }
+.candidate-editor input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); vertical-align: -3px; }
+.candidate-editor textarea { resize: vertical; }
+.candidate-editor .candidate-skills { margin: 18px 0; }
+.candidate-skills legend { font-weight: 600; }
+#candidateSkills { max-height: 230px; overflow-y: auto; margin-top: 10px; padding: 8px; border: 1.5px solid var(--chip-border); background: var(--surface); }
+#candidateSkills label { margin: 0; padding: 7px; font-weight: 400; }
+/* Kompetenspanelen: alla termer syns, sökningen markerar och hoppar i stället för att filtrera. */
+.skill-panel { margin-top: 10px; }
+.skill-panel #candidateSkills { position: relative; margin-top: 0; }
+.skill-panel #skillsDone { margin-top: 10px; }
+.skill-jump-status { margin: 0 0 6px; min-height: 1.2em; font-size: 13px; color: var(--ink-muted); }
+/* Ny kompetens från kandidatformuläret. */
+.skill-add-area { margin: 0 0 8px; }
+.skill-synonym-choice { padding: 12px 14px; border: 1px solid var(--chip-border); background: var(--surface); }
+.skill-synonym-choice p { margin: 0 0 8px; }
+.skill-synonym-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.skill-add-status { margin: 0 0 6px; font-size: 13px; color: var(--ink-muted); }
+.skill-add-status:empty { display: none; }
+/* Osparad ny eller flyttad kompetens, och fel från sparandet vid just den. */
+.skill-pending-tag { margin-left: 4px; padding: 1px 6px; border: 1px solid var(--chip-border); background: var(--expanded-bg); font-size: 12.5px; color: var(--ink-muted-2); display: inline-block; }
+.skill-pending-error { margin: 0 7px 8px; padding: 8px 10px; border: 1px solid var(--danger); border-left-width: 4px; background: #FBEDEC; }
+.candidate-editor .skill-pending-error p { margin: 0 0 6px; color: var(--danger); font-size: 13px; }
+.skill-pending-error p:last-child { margin-bottom: 0; }
+#candidateSkills label.skill-match { background: var(--expanded-bg); }
+#candidateSkills label.skill-current { background: var(--nav-active-bg); outline: 2px solid var(--accent); outline-offset: -2px; }
+.selected-skills { margin-top: 10px; padding: 12px 14px; border: 1.5px solid var(--chip-border); background: var(--surface); }
+.selected-skills .selected-skills-heading { margin: 0; font-weight: 600; }
+.selected-skills ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.selected-skills li { padding: 4px 10px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-hover); font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.candidate-active input { margin-right: 8px; }
+/* Konto under Redigera (admin): rullistan och knappen på samma rad när de får plats. */
+.candidate-account select { min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--chip-border); background: var(--surface); font: inherit; max-width: 100%; margin: 0 12px 8px 0; }
+.candidate-account select:focus { border-color: var(--accent); outline: none; }
+.candidate-editor p { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+/* Kandidatformulärets listor: en rad per post, plus, penna och soptunna. */
+.candidate-editor .profile-list { margin: 24px 0; }
+.profile-list legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.list-row { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--row-border); }
+.list-row--new { border-bottom: 0; }
+.list-text { flex: 1; min-width: 0; padding: 8px 0; font-size: 14.5px; overflow-wrap: anywhere; }
+.list-fields { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
+.list-fields--work { grid-template-columns: minmax(140px, 1fr) minmax(120px, 1fr); align-items: start; }
+.list-fields--work .list-period { grid-column: 1 / -1; }
+.candidate-editor .list-fields input[type=text] { min-height: 40px; padding: 8px 10px; }
+.list-period { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; }
+.list-period-part { display: inline-flex; gap: 6px; align-items: center; }
+.list-period-label { color: var(--ink-muted-2); font-weight: 600; min-width: 32px; }
+.list-period select { font: inherit; font-size: 14px; min-height: 40px; padding: 0 6px; border: 1.5px solid var(--chip-border); border-radius: 0; background: var(--surface); }
+.list-period select:focus { border-color: var(--accent); outline: none; }
+.list-period select:disabled { background: var(--filter-bg); color: var(--ink-muted); }
+.candidate-editor label.list-ongoing { display: inline-flex; gap: 6px; align-items: center; margin: 0; font-weight: 400; }
+.list-length { color: var(--accent-hover); font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; }
+.list-actions { display: flex; gap: 4px; }
+.list-icon-btn { width: 40px; height: 40px; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 17px; line-height: 1; }
+.list-icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.list-icon-btn:disabled { opacity: 0.5; cursor: default; }
+.list-row--new .list-icon-btn { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-size: 22px; font-weight: 600; }
+.list-row--new .list-icon-btn:hover { background: var(--accent-hover); }
+.candidate-editor .list-error { flex-basis: 100%; margin: 0; color: var(--danger); font-size: 13px; }
+.free-text-heading { display: flex; align-items: center; gap: 8px; }
+.free-text-heading label { margin: 16px 0 6px; }
+.help-toggle { width: 26px; height: 26px; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--accent-hover); cursor: pointer; font-size: 13px; font-weight: 700; line-height: 1; margin-top: 10px; }
+.help-toggle:hover, .help-toggle[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.candidate-editor .field-help { margin: 0 0 8px; padding: 8px 12px; background: var(--surface); border-left: 3px solid var(--accent); color: var(--ink-muted-2); }
+@media (max-width: 800px) { .list-fields--work { grid-template-columns: 1fr; } }
+/* "Fyll i från CV" och AI:ns pratbubbla från trynet. */
+.cv-import { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 4px; }
+.cv-import-hint { font-size: 12.5px; color: var(--ink-muted); }
+.ai-bubble { display: flex; align-items: flex-start; gap: 14px; margin: 14px 0 6px; }
+.ai-bubble[hidden] { display: none; }
+.ai-bubble-snout { flex: none; width: 40px; height: 40px; }
+/* Medan Trynet läser in CV:t: bubblans ram pulserar lugnt, så att det syns att något händer. */
+.ai-bubble--working .ai-bubble-text { animation: ai-bubble-pulse 1.4s ease-in-out infinite; }
+@keyframes ai-bubble-pulse { 50% { border-color: var(--chip-border); } }
+@media (prefers-reduced-motion: reduce) { .ai-bubble--working .ai-bubble-text { animation: none; } }
+.ai-bubble-text {
+  position: relative; flex: 1; min-width: 0; padding: 12px 14px;
+  background: var(--surface); border: 1.5px solid var(--accent); box-shadow: var(--card-shadow);
+}
+/* Pilen från bubblan till trynet. */
+.ai-bubble-text::before {
+  content: ""; position: absolute; left: -9px; top: 16px; width: 14px; height: 14px;
+  background: var(--surface); border-left: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+}
+.candidate-editor .ai-bubble-text p { margin: 0 0 6px; }
+.candidate-editor .ai-bubble-text .ai-bubble-heading { font-size: 15px; font-weight: 700; color: var(--accent-hover); }
+.ai-bubble-text ul { margin: 4px 0 8px; padding-left: 18px; font-size: 13px; overflow-wrap: anywhere; }
+.candidate-editor .ai-bubble-text .ai-bubble-note { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+.candidate-editor .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Inställningar: ett avsnitt per område. */
+/* Inställningar, kompakt: mindre luft och Logga ut i höjd med raden Roll. */
+.settings-page.page-card { max-width: 760px; padding: 18px 24px; }
+.settings-page > p { margin-top: 0; }
+.settings-card h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); padding-bottom: 6px; border-bottom: 2px solid var(--header-bg); }
+.settings-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 24px; }
+.settings-list { flex: 1 1 320px; min-width: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; margin: 0; }
+.settings-list dt { font-weight: 600; }
+.settings-list dd { margin: 0; overflow-wrap: anywhere; }
+.settings-muted { color: var(--ink-muted); }
+.settings-signout { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; text-decoration: none; }
+.settings-signout:hover { color: #FFFFFF; background: var(--accent-hover); }
+.settings-signout-note { margin: 0; }
+@media (max-width: 600px) {
+  .settings-page.page-card { padding: 16px; }
+  .settings-list { grid-template-columns: 1fr; gap: 2px; }
+  .settings-list dd { margin-bottom: 6px; }
+}
+
+/* Marknadsradar: en tabell för roller och en för kompetenser, och en förklaring av underlaget. Kompakt: flikarna, underlaget och Titlar utan roll på en rad, täta tabellrader och en rubrikrad som
+   ligger fast. */
+.radar-page { max-width: none; }
+.radar-intro { margin: 0 0 12px; color: var(--ink-muted-2); line-height: 1.5; }
+.radar-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; }
+.radar-toolbar[hidden], .radar-tabs[hidden] { display: none; }
+.radar-basis { margin: 0; font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: var(--ink-muted-2); }
+.radar-table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 15px; }
+.radar-table th, .radar-table td { padding: 7px 12px; border-bottom: 1px solid var(--row-border); text-align: left; vertical-align: top; }
+.radar-table td { overflow-wrap: break-word; }
+.radar-table th {
+  position: sticky; top: 0; z-index: 2; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-muted); background: var(--filter-bg); box-shadow: inset 0 -2px 0 var(--header-bg);
+}
+.radar-table tbody tr:hover { background: var(--expanded-bg); }
+.radar-name { font-weight: 600; }
+.radar-table .radar-num { text-align: right; font-family: 'Space Mono', monospace; }
+.radar-table th.radar-num { font-family: inherit; }
+.radar-sort { font: inherit; font-weight: 600; text-transform: inherit; letter-spacing: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: right; text-decoration: underline; text-underline-offset: 3px; }
+.radar-table th[aria-sort] .radar-sort { color: var(--ink); text-decoration: none; }
+.radar-table th[aria-sort] .radar-sort::after { content: " \25BC"; font-size: 10px; }
+.radar-table th[aria-sort="ascending"] .radar-sort::after { content: " \25B2"; }
+
+.radar-heading { margin: 32px 0 12px; font-size: 22px; }
+/* Titlar utan roll: en liten knapp till höger i raden; listan fälls ut under den. */
+.radar-without-role { position: relative; margin-left: auto; font-size: 14px; }
+.radar-without-role summary { padding: 6px 10px; border: 1px solid var(--chip-border); cursor: pointer; color: var(--accent-hover); font-weight: 600; }
+.radar-without-role summary:hover, .radar-without-role[open] summary { background: var(--expanded-bg); border-color: var(--accent); }
+.radar-without-role ul {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; width: min(480px, calc(100vw - 2 * var(--page-pad)));
+  max-height: 60vh; overflow: auto; margin: 0; padding: 8px 16px 10px 32px; line-height: 1.6; overflow-wrap: anywhere;
+  background: var(--surface); border: 1.5px solid var(--chip-border); box-shadow: 0 8px 24px rgba(16, 63, 44, 0.18);
+}
+.radar-top, .radar-area-inline { margin-top: 2px; font-size: 13px; color: var(--ink-muted); }
+.radar-area-inline { display: none; }
+
+/* Mobil och smala fönster. */
+@media (max-width: 720px) {
+  :root { --page-pad: 16px; }
+  .app-header { padding-bottom: 72px; }
+  .header-snout { width: 300px; height: 300px; top: auto; bottom: -110px; right: -70px; opacity: 0.7; }
+  .app-header-left { gap: 12px; }
+  .app-nav-link { padding: 10px 12px; }
+  .page-title { font-size: 34px; }
+  .app-header-title { padding-top: 16px; }
+  .page { margin-top: -48px; }
+  .page-card { padding: 20px 16px; }
+  .filter-bar { padding: 16px; }
+  .filter-divider { display: none; }
+  .filter-group--search { flex-basis: 100%; }
+  .filter-actions { margin-left: 0; }
+  .table-header, .row-line {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .table-header > *:not(:first-child) { display: none; }
+  .row-line { padding: 14px 16px; }
+  .row-location, .row-source, .row-date, .row-price { text-align: left; padding-left: 42px; }
+  .row-match { text-align: left; padding: 6px 0 0 42px; }
+  .row-description { padding: 4px 16px 16px 16px; }
+  .row-expanded { margin: 0 16px 16px; padding: 14px; }
+  /* AI-bedömningen: etiketten och tummarna under namnet, så att namnet får hela raden. */
+  .ai-candidate-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ai-candidate-head-right { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .radar-table th, .radar-table td { padding: 7px 6px; }
+  .radar-table th { font-size: 12px; text-transform: none; letter-spacing: 0; }
+  .radar-table .radar-area { display: none; }
+  .radar-area-inline { display: block; }
+  /* Långa enskilda ord (t.ex. Informationssäkerhetsspecialist) bryts i första kolumnen, så att tabellen ryms i bredden.
+     Vanliga namn får plats på en rad, och sifferkolumnerna tar bara den plats de behöver. */
+  .radar-table td:first-child { min-width: 140px; overflow-wrap: anywhere; }
+  .radar-table .radar-num { width: 1%; padding-left: 4px; padding-right: 4px; }
+  .radar-without-role { margin-left: 0; }
+  .radar-without-role ul { left: 0; right: auto; width: calc(100vw - 2 * var(--page-pad) - 32px); }
+}
+
+/* Notis-loggan bredvid "Grymta till Trynet". Byggs av notice.js. */
+.version-wrap { position: relative; }
+.version-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.version-btn:focus-visible { outline: 2px solid var(--nav-active-bg); outline-offset: 2px; }
+.version-mark { width: 36px; height: 36px; overflow: visible; }
+.version-btn--new .version-waves { filter: drop-shadow(0 0 3px #B9FFD9) drop-shadow(0 0 8px #8FE3B8); }
+/* Fast placering under knappen (notice.js), så att headerns overflow: hidden inte klipper rutan. */
+.version-panel { position: fixed; z-index: 20; width: 300px; overflow-y: auto; padding: 12px 14px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: var(--card-shadow); font-size: 14px; }
+.version-panel[hidden] { display: none; }
+.version-panel p { margin: 0; }
+.version-panel .version-heading { font-weight: 700; color: var(--accent-hover); }
+/* Den senaste versionen som knapp: ihopfälld, ett tryck visar texten och de tidigare. */
+.version-toggle { display: flex; align-items: baseline; gap: 6px; width: 100%; padding: 2px 0 4px; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.version-toggle:hover .version-heading { text-decoration: underline; }
+.version-toggle-chevron { flex: none; font-size: 10px; color: var(--accent); transition: transform 0.15s; }
+.version-toggle[aria-expanded="true"] .version-toggle-chevron { transform: rotate(90deg); }
+.version-body { padding: 2px 0 4px 16px; }
+.version-panel .version-previous-title { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.version-previous { list-style: none; margin: 4px 0 0; padding: 0; }
+.version-previous li { padding: 6px 0; border-bottom: 1px solid #E3EDE6; overflow-wrap: anywhere; }
+.version-previous li:last-child { border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .version-toggle-chevron { transition: none; } }
+@media (max-width: 720px) { .version-panel { width: min(300px, calc(100vw - 32px)); } }
+/* De senaste notiserna under versionen. Ny = grön kant. */
+/* Listan är en egen scrollruta med plats för ungefär tre notiser; versionen ovanför står kvar. */
+.notice-list { list-style: none; margin: 10px 0 0; padding: 0 4px 0 0; border-top: 1px solid var(--chip-border); max-height: 18em; overflow-y: auto; overscroll-behavior: contain; }
+.notice-item { padding: 8px 0 8px 10px; border-bottom: 1px solid #E3EDE6; border-left: 3px solid transparent; overflow-wrap: anywhere; }
+.notice-item--new { border-left-color: var(--accent); }
+.notice-item:last-child { border-bottom: 0; }
+.version-panel .notice-item-head { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }
+.notice-item a { font-weight: 600; }
+
+/* Pushnotiser i Adminpanelen: formuläret och en kompakt historik i samma stil som AI-feedback. */
+/* Pushnotiser, kompakt: Skicka ut notis och formuläret i en verktygsrad som ligger
+   fast, en tät rad per notis (typ, textens början, datum, små ikoner) som fälls ut, en rad åt gången. */
+.push-toolbar .btn-run { min-height: 40px; padding: 0 18px; }
+.push-toolbar button[hidden], .push-form[hidden] { display: none; }
+.push-form { display: flex; flex-direction: column; gap: 6px; }
+.push-form label[for=pushText] { font-weight: 600; font-size: 14px; }
+.push-form textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid var(--chip-border); background: var(--surface); font: inherit; resize: vertical; }
+.push-form textarea:focus, .push-form input[type=datetime-local]:focus { border-color: var(--accent); outline: none; }
+.push-form .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.push-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.push-count { font-size: 12.5px; color: var(--ink-muted); }
+.push-when { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; border: 0; margin: 0; padding: 0; min-width: 0; }
+.push-when label { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+.push-when input[type=radio] { width: 18px; height: 18px; accent-color: var(--accent); }
+.push-when input[type=datetime-local] { min-height: 40px; padding: 6px 10px; border: 1.5px solid var(--chip-border); background: var(--surface); font: inherit; max-width: 100%; }
+.push-when input[hidden] { display: none; }
+.push-actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.push-actions-row .btn-refresh { min-height: 40px; }
+.push-row { border-top: 1px solid var(--row-border); }
+.push-row:first-child { border-top: 0; }
+.push-head { display: flex; align-items: center; }
+.push-head:hover, .push-row.open .push-head { background: var(--expanded-bg); }
+.push-toggle {
+  flex: 1; min-width: 0; display: grid; grid-template-columns: 12px 100px minmax(0, 1fr) 64px; gap: 12px; align-items: baseline;
+  padding: 7px 8px 7px 12px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+}
+.push-toggle[aria-expanded="true"] .al-chevron { transform: rotate(90deg); }
+.push-kind { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-hover); white-space: nowrap; }
+.push-kind--planned { color: #7A5B00; }
+.push-first { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.push-date { font-size: 13px; color: var(--ink-muted); white-space: nowrap; text-align: right; }
+.push-body { padding: 4px 16px 12px 36px; background: var(--expanded-bg); font-size: 14px; }
+.push-body[hidden] { display: none; }
+.push-text { margin: 0; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.push-meta { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+@media (max-width: 720px) {
+  /* Typen och datumet på första raden, texten under. */
+  .push-toggle { grid-template-columns: 12px minmax(0, 1fr) auto; row-gap: 1px; padding-left: 8px; }
+  .push-first { grid-column: 2 / -1; grid-row: 2; }
+  .push-body { padding: 4px 10px 12px 28px; }
+  .push-actions-row { margin-left: 0; }
+}
+
+/* Notis: vågorna tänds en i taget inifrån och ut, lyser en stund, släcks utifrån och in, börjar om (3,2 s per varv).
+   Med prefers-reduced-motion lyser de stilla. */
+.version-btn--new .version-waves circle { stroke: #C6FFE0; opacity: 0.15; animation: 3.2s ease-in-out infinite; }
+.version-btn--new .version-waves g circle:nth-child(1) { animation-name: notice-wave-1; }
+.version-btn--new .version-waves g circle:nth-child(2) { animation-name: notice-wave-2; }
+.version-btn--new .version-waves g circle:nth-child(3) { animation-name: notice-wave-3; }
+@keyframes notice-wave-1 { 0% { opacity: 0.15; } 9% { opacity: 1; } 81% { opacity: 1; } 91%, 100% { opacity: 0.15; } }
+@keyframes notice-wave-2 { 0%, 12.5% { opacity: 0.15; } 22% { opacity: 1; } 69% { opacity: 1; } 78%, 100% { opacity: 0.15; } }
+@keyframes notice-wave-3 { 0%, 25% { opacity: 0.15; } 34% { opacity: 1; } 56% { opacity: 1; } 66%, 100% { opacity: 0.15; } }
+/* :nth-child(n) ger samma specificitet som reglerna ovan, så att animationen verkligen stängs av. */
+@media (prefers-reduced-motion: reduce) { .version-btn--new .version-waves g circle:nth-child(n) { animation: none; opacity: 1; } }
+
+/* Hjälpikonerna: en kompakt bubbla som svävar intill frågetecknet, med
+   Trynet som liten ikon. help.js placerar den; texten rullar inuti när den inte får plats. */
+.filter-bar--help, .has-help { position: relative; }
+.filter-bar--help { padding-bottom: 28px; }
+.help-btn { position: absolute; z-index: 1; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); color: var(--accent); font: inherit; font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer; }
+.help-btn:hover, .help-btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
+.help-btn--bottom { right: 10px; bottom: 8px; }
+.help-btn--top { right: 12px; top: 12px; }
+.help-btn--side { right: 20px; top: 28px; }
+.candidate-page.has-help > #candidateIntro { padding-right: 36px; }
+.admin-tabs.has-help { padding-right: 60px; }
+.help-panel { position: fixed; z-index: 30; box-sizing: border-box; width: 340px; max-width: calc(100vw - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px; background: var(--surface); border: 1.5px solid var(--accent); box-shadow: 0 8px 24px rgba(16, 63, 44, 0.18); font-size: 13px; line-height: 1.45; color: var(--ink); text-align: left; }
+.help-panel[hidden] { display: none; }
+.help-snout { float: left; width: 24px; height: 24px; margin: 0 8px 2px 0; }
+.help-text p { margin: 0 0 6px; }
+.help-text p:last-child { margin-bottom: 0; }
+.help-text .help-heading { font-size: 14px; font-weight: 700; line-height: 24px; color: var(--accent-hover); }
+.help-text .help-sub { margin: 10px 0 2px; font-weight: 700; }
+
+/* Ett fel som ska märkas var man än är på sidan: en liten ruta mitt på
+   skärmen med en OK-knapp, i stället för webbläsarens alert. */
+.message-dialog { box-sizing: border-box; width: 360px; max-width: calc(100vw - 32px); padding: 20px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--ink); box-shadow: 0 8px 24px rgba(16, 63, 44, 0.18); }
+.message-dialog::backdrop { background: rgba(16, 63, 44, 0.35); }
+.message-dialog p { margin: 0 0 16px; font-size: 15px; overflow-wrap: anywhere; }
+.message-dialog .btn-run { display: block; margin-left: auto; }
+.message-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.message-dialog-actions .btn-run { margin-left: 0; }
+
+/* Importera JSON i Adminpanelen: förhandsvisningen i en ruta som rullar inuti,
+   och raden "Senaste import" under knapparna. */
+.import-dialog { width: 640px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+.import-dialog:not([open]) { display: none; }
+.import-dialog h2 { margin: 0 0 10px; font-size: 18px; }
+.import-body { overflow-y: auto; min-height: 0; overflow-wrap: anywhere; }
+.import-body h3 { margin: 14px 0 4px; font-size: 15px; }
+.import-body ul { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+.import-body p { margin: 0 0 6px; }
+.import-body .vocab-usage-note { margin-top: 8px; font-size: 12.5px; }
+.import-body ul:has(.import-remove) { list-style: none; padding-left: 0; }
+.import-remove { display: flex; gap: 8px; align-items: flex-start; min-height: 32px; cursor: pointer; }
+.import-remove input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; }
+.import-dialog .grymta-actions .btn-run { margin-left: 0; }
+.vocab-last-import { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
+.vocab-last-import:empty { display: none; }
+
+/* Grymta till Trynet: rutan med textfält bakom knappen i sidhuvudet, och
+   fliken Grymtningar i Adminpanelen. */
+.grymta-dialog { width: 440px; }
+.grymta-dialog label { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 600; }
+.grymta-dialog textarea { display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; resize: vertical; }
+.grymta-dialog textarea:focus { border-color: var(--accent); outline: none; }
+.grymta-error { margin: 8px 0 0; font-size: 14px; color: var(--danger); }
+.grymta-error[hidden] { display: none; }
+.grymta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.grymta-dialog .grymta-actions .btn-run { margin-left: 0; }
+/* Grymtningar, kompakt: en tät rad per meddelande med början av texten, namn och
+   datum i grått; ett klick fäller ut hela texten, en rad åt gången. */
+.grunt-row { border-top: 1px solid var(--row-border); }
+.grunt-row:first-child { border-top: 0; }
+.grunt-head {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) minmax(0, 180px) 64px; gap: 12px; align-items: baseline;
+  width: 100%; padding: 7px 12px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px;
+  text-align: left; cursor: pointer;
+}
+.grunt-head:hover, .grunt-row.open .grunt-head { background: var(--expanded-bg); }
+.grunt-head[aria-expanded="true"] .al-chevron { transform: rotate(90deg); }
+.grunt-first { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grunt-by { font-size: 13px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grunt-date { font-size: 13px; color: var(--ink-muted); white-space: nowrap; text-align: right; }
+.grunt-body { padding: 4px 16px 12px 36px; background: var(--expanded-bg); font-size: 14px; }
+.grunt-body[hidden] { display: none; }
+.grunt-text { margin: 0; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  /* Texten på första raden, namn och datum under. */
+  .grunt-head { grid-template-columns: 12px minmax(0, 1fr) auto; row-gap: 1px; padding-left: 8px; }
+  .grunt-first { grid-column: 2 / -1; }
+  .grunt-by { grid-column: 2; grid-row: 2; }
+  .grunt-date { grid-column: 3; grid-row: 2; }
+  .grunt-body { padding: 4px 10px 12px 28px; }
+}
+.help-admin { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--chip-border); }
+.help-admin[hidden] { display: none; }
+
+/* Granskning av tillägg till en befintlig profil. */
+.profile-suggestions { margin: 16px 0 24px; padding: 16px; border: 1px solid #bdd6c9; min-width: 0; }
+.profile-suggestions legend { font-weight: 700; }
+.profile-suggestions details { margin: 16px 0; }
+.profile-suggestions summary { cursor: pointer; font-weight: 600; margin-bottom: 12px; }
+.profile-suggestions label { display: block; margin: 12px 0 6px; }
+.profile-suggestions textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.profile-suggestions input[type="file"] { max-width: 100%; }
+.profile-suggestions button { margin: 6px 6px 6px 0; max-width: 100%; white-space: normal; }
+.profile-suggestion { padding: 10px 0; border-top: 1px solid #bdd6c9; overflow-wrap: anywhere; }
+.profile-suggestion label { display: flex; align-items: flex-start; gap: 10px; }
+.profile-suggestion input[type="checkbox"] { flex: 0 0 auto; margin-top: 4px; }
+.profile-suggestion p { margin: 6px 0; white-space: pre-wrap; }
+.profile-suggestion-support { font-weight: 600; }
+
+/* Användarhandboken, menyfliken Bökigt?: korten lyfts upp över headern som på de andra sidorna, sök och innehållsförteckning i ett eget
+   vitt kort i vänsterspalten som följer med, varje avsnitt som ett vitt kort, och den kompakta stilen med
+   mindre luft. Bara ljust tema. Märkena: grön nos med vita hål, gnistor och
+   krona i guld. */
+.handbook {
+  --hb-line: #E3EDE6;
+  --hb-line-strong: #C3DDCC;
+  --hb-mark: #8FE3B8;
+  --hb-code-bg: #F1F8F4;
+  --hb-admin: #2E9E6B;
+  --hb-admin-soft: #EEF8F2;
+  --hb-admin-line: #9ED3B5;
+  --b-snout: #103F2C;
+  --b-nose: #F3FBF6;
+  --b-spark: #F7C948;
+  line-height: 1.55;
+}
+html:has(.handbook) { scroll-behavior: smooth; scroll-padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.handbook) { scroll-behavior: auto; }
+  .handbook .hb-flash { animation: none; }
+}
+.handbook code { font-family: 'Space Mono', ui-monospace, Consolas, monospace; font-size: 0.86em; background: var(--hb-code-bg); border: 1px solid var(--hb-line); padding: 0 4px; }
+.handbook h2, .handbook h3 { text-wrap: balance; line-height: 1.25; }
+.handbook .ui { font-weight: 600; white-space: nowrap; }
+
+/* Märkena */
+.handbook .badge { display: inline-flex; vertical-align: -0.2em; margin-right: 6px; flex: none; }
+.handbook .badge svg { width: 1.45em; height: auto; display: block; }
+.handbook h2 .badge svg, .handbook h3 .badge svg { width: 1.35em; }
+.handbook .role-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.handbook .role-legend .role { border: 1px solid var(--hb-line); padding: 8px 10px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: center; background: var(--surface); }
+.handbook .role-legend .role svg { width: 34px; height: auto; display: block; }
+.handbook .role-legend .role strong { display: block; font-size: 15px; }
+.handbook .role-legend .role span { font-size: 13px; color: var(--ink-muted); }
+.handbook .role-legend .role.me { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+
+/* Vänsterspalten: sök överst och innehållsförteckningen under, följer med när sidan rullar. */
+.hb-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: start; }
+.hb-side {
+  position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  padding: 14px 12px; background: var(--surface); box-shadow: var(--card-shadow);
+}
+.hb-search { position: relative; flex: none; }
+.hb-fieldlabel { display: block; font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+#hbSearch { width: 100%; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--hb-line-strong); background: var(--surface); color: var(--ink); border-radius: 0; }
+/* Träffarna får vara bredare än spalten och ligger ovanpå avsnitten. */
+#hbResults { position: absolute; z-index: 20; left: 0; top: 100%; width: min(560px, calc(100vw - 2 * var(--page-pad))); background: var(--surface); color: var(--ink); border: 1px solid var(--hb-line-strong); max-height: 60vh; overflow: auto; box-shadow: 0 8px 24px rgba(16, 63, 44, 0.18); }
+#hbResults .hb-count { padding: 8px 12px; font-size: 12px; color: var(--ink-muted); border-bottom: 1px solid var(--hb-line); }
+#hbResults button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--hb-line); padding: 10px 12px; font: inherit; color: inherit; cursor: pointer; }
+#hbResults button:hover, #hbResults button:focus-visible { background: var(--accent-soft); }
+#hbResults .hb-where { display: block; font-size: 12px; color: var(--accent); font-weight: 600; }
+#hbResults .hb-snip { display: block; font-size: 14px; }
+#hbResults mark { background: var(--hb-mark); color: inherit; padding: 0 1px; }
+.hb-toc { overflow: auto; min-height: 0; font-size: 14px; }
+.hb-toc .toc-title { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 8px; }
+.hb-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.hb-toc ol ol { padding-left: 12px; margin: 2px 0 6px; }
+.hb-toc a { display: flex; align-items: center; padding: 4px 10px; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; }
+.hb-toc ol ol a { font-size: 13px; color: var(--ink-muted); padding: 2px 10px; }
+.hb-toc a .badge svg { width: 18px; }
+.hb-toc a:hover { background: var(--accent-soft); }
+.hb-toc a.active { border-left-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); font-weight: 600; }
+
+/* Avsnitten: ett vitt kort per avsnitt. */
+.hb-content { display: grid; gap: 12px; min-width: 0; }
+.handbook section.card { background: var(--surface); box-shadow: var(--card-shadow); padding: 18px 24px; min-width: 0; }
+.handbook section.card.adminzone { border-top: 4px solid var(--hb-admin); }
+.handbook section.card > h2 { margin: 0 0 8px; font-size: 22px; display: flex; align-items: center; }
+.handbook h3 { font-size: 17px; margin: 16px 0 6px; display: flex; align-items: center; }
+.handbook .hb-flash { animation: hb-flash 1.6s ease-out; }
+@keyframes hb-flash { 0% { background: var(--hb-mark); } 100% { background: transparent; } }
+.handbook p { margin: 0 0 8px; max-width: 72ch; }
+.handbook .lead { font-size: 16px; }
+
+/* Admin-rutor inne i vanliga avsnitt */
+.handbook .adminbox { border: 1px solid var(--hb-admin-line); border-left: 4px solid var(--hb-admin); background: var(--hb-admin-soft); padding: 2px 16px 6px; margin: 14px 0 6px; }
+.handbook .adminbox > h3:first-child { margin-top: 10px; }
+
+/* Korten Jag vill … */
+.handbook .tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-top: 6px; }
+.handbook .task { display: flex; align-items: flex-start; gap: 8px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--hb-line-strong); padding: 8px 12px; cursor: pointer; text-decoration: none; border-radius: 0; }
+.handbook .task:hover, .handbook .task:focus-visible { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.handbook .task .t { font-weight: 600; }
+.handbook .task .arrow { margin-left: auto; color: var(--accent); font-weight: 700; }
+.handbook .task[data-admin-only], .handbook .task[data-superadmin-only] { border-color: var(--hb-admin-line); }
+
+/* Listor */
+.handbook ol.steps, .handbook ul.plain { padding-left: 0; margin: 6px 0 10px; max-width: 80ch; }
+.handbook ol.steps { list-style: none; counter-reset: step; display: grid; gap: 4px; }
+.handbook ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 6px; }
+.handbook ol.steps > li::before { content: counter(step) "."; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.handbook ul.plain { list-style: none; display: grid; gap: 4px; }
+.handbook ul.plain > li { padding-left: 18px; position: relative; }
+.handbook ul.plain > li::before { content: ""; position: absolute; left: 2px; top: 0.65em; width: 7px; height: 7px; background: var(--accent); }
+.handbook li > .badge { margin-right: 6px; }
+
+/* Tabeller */
+.handbook .table-wrap { overflow-x: auto; margin: 6px 0 10px; border: 1px solid var(--hb-line); }
+.handbook table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.handbook th, .handbook td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--hb-line); }
+.handbook th { background: var(--hb-code-bg); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); font-weight: 700; }
+.handbook tr:last-child td { border-bottom: 0; }
+.handbook td:first-child { font-weight: 500; }
+.handbook .verdict { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border: 1px solid; }
+.handbook .v-yes { color: #0F7A4D; border-color: #0F7A4D; background: #E3F5EB; }
+.handbook .v-maybe { color: #8A5A00; border-color: #D6A33C; background: #FFF4D6; }
+.handbook .v-no { color: #A83A34; border-color: #D9A39F; background: #FBE9E7; }
+.handbook .tip { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; margin: 6px 0 10px; max-width: 80ch; }
+.handbook .tip p { margin: 0; }
+
+/* Smal skärm: sök och innehållsförteckningen som knappar i kortet överst, sedan avsnitten. */
+@media (max-width: 900px) {
+  .hb-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hb-side { position: static; max-height: none; gap: 12px; padding: 12px; }
+  .hb-toc { overflow: visible; }
+  .hb-toc ol ol { display: none; }
+  .hb-toc > ol { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hb-toc a { border: 1px solid var(--hb-line-strong); border-left-width: 1px; padding: 4px 10px; }
+  .handbook section.card { padding: 14px 16px; }
+}
+
+/* Kompakt Redigera profil: huvudet på en rad, två kolumner på dator, täta listor,
+   mindre luft och Spara/Stäng i en smal rad som ligger fast längst ner. */
+.candidate-editor { padding: 16px 24px 0; }
+.editor-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 10px; }
+.editor-head .profile-back-editor { margin: 0; }
+.candidate-editor .editor-head h2 { margin: 0; font-size: 22px; }
+.candidate-editor .editor-meta { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.candidate-editor label { margin: 10px 0 4px; }
+.candidate-editor .editor-field label { margin-top: 0; }
+.candidate-editor input:not([type=checkbox]), .candidate-editor textarea { min-height: 40px; padding: 8px 10px; }
+.candidate-editor p { margin: 4px 0; }
+.editor-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+.editor-col { min-width: 0; }
+#candidateTypeArea { display: flex; align-items: center; gap: 10px; }
+#candidateTypeArea select, .candidate-account select { min-height: 40px; padding: 6px 10px; border: 1.5px solid var(--chip-border); background: var(--surface); font: inherit; }
+.candidate-account { margin-top: 2px; }
+.candidate-account select { margin: 0 8px 4px 0; }
+.candidate-account p, #candidateActiveArea p { font-size: 13px; color: var(--ink-muted); line-height: 1.45; }
+#candidateActiveArea .candidate-active { margin: 10px 0 0; }
+.candidate-editor .candidate-skills { margin: 12px 0 0; }
+.candidate-editor .candidate-skills label { margin-top: 4px; }
+.selected-skills { margin-top: 8px; padding: 8px 10px; }
+
+/* Komplettera med AI: en liten rad som fälls ut. */
+.candidate-editor .profile-suggestions { margin: 0 0 10px; padding: 0; border: 0; }
+.suggestion-details > summary { display: inline-block; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-hover); list-style: none; }
+.suggestion-details > summary::-webkit-details-marker { display: none; }
+.suggestion-details > summary::after { content: " ▸"; }
+.suggestion-details[open] > summary::after { content: " ▾"; }
+.suggestion-details[open] { padding: 8px 12px 10px; border: 1px solid #bdd6c9; background: var(--surface); }
+.suggestion-details[open] > summary { margin-bottom: 4px; }
+.profile-suggestions .suggestion-details details { margin: 8px 0 0; }
+.profile-suggestions .suggestion-details details summary { margin-bottom: 6px; }
+
+/* Arbetslivserfarenhet, Utbildning och Certifikat: täta listor utan egen scrollruta. */
+.editor-list { margin: 10px 0 0; }
+.editor-col > .editor-list:first-child { margin-top: 0; }
+.editor-list legend { font-weight: 600; margin-bottom: 2px; padding: 0; font-size: 14px; }
+.editor-list .list-row { padding: 3px 0; gap: 6px; align-items: center; }
+.editor-list .list-row--new { padding: 6px 0; align-items: flex-start; }
+.editor-list .list-text { padding: 2px 0; }
+.editor-list .list-actions { gap: 2px; }
+.editor-list .list-row:not(.list-row--new) .list-icon-btn { width: 30px; height: 30px; border-color: transparent; background: none; color: var(--ink-muted-2); font-size: 15px; }
+.editor-list .list-row:not(.list-row--new) .list-icon-btn:hover { border-color: var(--chip-border); background: var(--accent-soft); color: var(--ink); }
+.editor-list .list-row--new .list-icon-btn { width: 34px; height: 34px; font-size: 17px; }
+.editor-list .list-row--new .list-icon-btn + .list-icon-btn { background: var(--surface); border-color: var(--chip-border); color: var(--ink); }
+.list-add-link { display: inline-block; margin: 4px 0 0; font-size: 14px; }
+.candidate-editor .free-text-heading label { margin: 10px 0 4px; }
+.candidate-editor textarea#candidateDescription { min-height: 90px; }
+
+/* Spara och Stäng syns alltid. */
+.candidate-editor .editor-actions { position: sticky; bottom: 0; z-index: 5; margin: 12px -24px 0; padding: 10px 24px;
+  background: var(--expanded-bg); border-top: 1px solid var(--chip-border); }
+
+@media (max-width: 900px) {
+  .editor-columns { grid-template-columns: minmax(0, 1fr); }
+  .editor-col + .editor-col { margin-top: 12px; }
+}
+@media (max-width: 720px) {
+  .candidate-editor { padding: 12px 14px 0; }
+  .candidate-editor .editor-actions { margin: 12px -14px 0; padding: 8px 14px; }
+}
+.candidate-editor #suggestionStatus:empty { display: none; }
+.profile-suggestions .suggestion-details { margin: 0; }
+
+/* Fliken Superadmin: underflikarna Händelser, AI-feedback, Grymtningar och Pushnotiser. */
+.admin-subtabs { gap: 8px; margin-bottom: 12px; }
+.admin-subtabs .btn-saved-toggle { min-width: 130px; }
+
+/* Händelser: en tät rad per fel, som Grymtningar. Punkten är röd för fel och bärnstensfärgad för varningar. */
+.events-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.events-toolbar .status-message { flex: 1 1 100%; margin: 0; }
+.events-select { min-height: 36px; padding: 0 8px; font: inherit; font-size: 14px; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--ink); }
+.events-list[hidden] { display: none; }
+.event-row { border-top: 1px solid var(--row-border); }
+.event-row:first-child { border-top: 0; }
+.event-head {
+  display: grid; grid-template-columns: 12px 10px minmax(0, 1fr) 72px 104px 72px; gap: 10px; align-items: baseline;
+  width: 100%; padding: 7px 12px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px;
+  text-align: left; cursor: pointer;
+}
+.event-head:hover, .event-row.open .event-head { background: var(--expanded-bg); }
+.event-head[aria-expanded="true"] .al-chevron { transform: rotate(90deg); }
+.event-dot { width: 8px; height: 8px; border-radius: 50%; align-self: center; }
+.event-dot--error { background: var(--danger); }
+.event-dot--warning { background: #B7791F; }
+.event-title { overflow-wrap: anywhere; }
+.event-row--resolved .event-title { color: var(--ink-muted); }
+.event-count, .event-date { font-size: 13px; color: var(--ink-muted); white-space: nowrap; }
+.event-date { text-align: right; }
+.event-state { font-size: 12px; font-weight: 600; text-align: right; white-space: nowrap; color: var(--ink-muted); }
+.event-state--new { color: var(--danger); }
+.event-body { padding: 4px 16px 12px 44px; background: var(--expanded-bg); font-size: 14px; }
+.event-body[hidden] { display: none; }
+.event-line { margin: 4px 0; overflow-wrap: anywhere; }
+.event-label { display: inline-block; min-width: 76px; font-weight: 600; margin-right: 8px; }
+.event-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.event-actions .btn-run, .event-actions .btn-refresh { min-height: 36px; padding: 0 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 720px) {
+  .admin-subtabs .btn-saved-toggle { min-width: 0; flex: 1 1 45%; }
+  /* Texten på första raden, antal, datum och status under. */
+  .event-head { grid-template-columns: 12px 10px auto auto minmax(0, 1fr); row-gap: 2px; }
+  .event-title { grid-column: 3 / -1; }
+  .event-count { grid-column: 3; grid-row: 2; }
+  .event-date { grid-column: 4; grid-row: 2; text-align: left; }
+  .event-state { grid-column: 5; grid-row: 2; }
+  .event-body { padding: 4px 10px 12px 14px; }
+}

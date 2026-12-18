@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trynet — Marknadsradar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="test-banner" id="testBanner" role="status" hidden>Testmiljö</div>
+  <header class="app-header">
+    <svg class="header-snout" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><clipPath id="snoutWaves"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+      <g clip-path="url(#snoutWaves)">
+        <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.55"/>
+        <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.32"/>
+        <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.16"/>
+      </g>
+      <ellipse cx="94" cy="122" rx="50" ry="36" fill="#21694B"/>
+      <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+      <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+    </svg>
+    <div class="app-header-bar">
+      <div class="app-header-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><clipPath id="brandClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+            <circle cx="100" cy="100" r="92" fill="#103F2C" stroke="#F3FBF6" stroke-width="9"/>
+            <g clip-path="url(#brandClip)">
+              <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+              <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+              <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+            </g>
+            <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+            <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+            <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          </svg>
+          <span class="brand-name">Trynet</span>
+        </div>
+        <nav class="app-nav">
+          <a href="index.html" class="app-nav-link">Uppdrag</a>
+          <a href="candidates.html" class="app-nav-link" data-matching-group-only hidden>Profiler</a>
+          <a href="admin.html" class="app-nav-link" data-admin-only hidden>Adminpanel</a>
+          <a href="radar.html" class="app-nav-link app-nav-link--active" aria-current="page">Marknadsradar</a>
+          <a href="settings.html" class="app-nav-link">Inställningar</a>
+          <a href="handbok.html" class="app-nav-link">Bökigt?</a>
+        </nav>
+      </div>
+      <div class="app-header-right">
+        <button type="button" class="app-header-feedback" id="feedbackBtn" hidden>Grymta till Trynet</button>
+      </div>
+    </div>
+    <div class="app-header-title">
+      <h1 class="page-title">Marknadsradar</h1>
+    </div>
+  </header>
+
+  <div class="page">
+
+  <main class="table-area page-card radar-page">
+    <p class="radar-intro">Här undersöker Trynet hur efterfrågan bland kompetenser och roller förändras under tid.</p>
+    <p id="radarStatus" role="status" aria-live="polite">Laddar…</p>
+
+    <div class="radar-toolbar" id="radarToolbar" hidden>
+      <div class="profile-tabs radar-tabs" id="radarTabs" role="group" aria-label="Lista" hidden>
+        <button type="button" data-radar-tab="roleTable" aria-pressed="true">Roller</button>
+        <button type="button" data-radar-tab="termTable" aria-pressed="false">Kompetenser</button>
+      </div>
+      <p class="radar-basis" id="radarBasis" hidden></p>
+      <details class="radar-without-role" id="withoutRole" hidden>
+        <summary id="withoutRoleSummary"></summary>
+        <ul id="withoutRoleList"></ul>
+      </details>
+    </div>
+
+    <table class="radar-table" id="roleTable" hidden aria-label="Roller">
+      <thead>
+        <tr>
+          <th scope="col"><button type="button" class="radar-sort" data-sort="name">Roll</button></th>
+          <th scope="col" class="radar-area">Område</th>
+          <th scope="col" class="radar-num"><button type="button" class="radar-sort" data-sort="current">Senaste 30 dagarna</button></th>
+          <th scope="col" class="radar-num"><button type="button" class="radar-sort" data-sort="previous">30 dagarna innan</button></th>
+          <th scope="col" class="radar-num"><button type="button" class="radar-sort" data-sort="change">Förändring</button></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <table class="radar-table" id="termTable" hidden aria-label="Kompetenser">
+      <thead>
+        <tr>
+          <th scope="col"><button type="button" class="radar-sort" data-sort="name">Kompetens</button></th>
+          <th scope="col" class="radar-num"><button type="button" class="radar-sort" data-sort="current">Senaste 30 dagarna</button></th>
+          <th scope="col" class="radar-num"><button type="button" class="radar-sort" data-sort="previous">30 dagarna innan</button></th>
+          <th scope="col" class="radar-num"><button type="button" class="radar-sort" data-sort="change">Förändring</button></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  </div>
+
+  <script src="faro-init.js"></script>
+  <script src="session.js"></script>
+  <script src="notice.js"></script>
+  <script src="grymta.js"></script>
+  <script src="radar.js"></script>
+</body>
+</html>

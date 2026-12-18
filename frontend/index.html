@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trynet</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="test-banner" id="testBanner" role="status" hidden>Testmiljö</div>
+  <header class="app-header">
+    <svg class="header-snout" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><clipPath id="snoutWaves"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+      <g clip-path="url(#snoutWaves)">
+        <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.55"/>
+        <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.32"/>
+        <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.16"/>
+      </g>
+      <ellipse cx="94" cy="122" rx="50" ry="36" fill="#21694B"/>
+      <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+      <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+    </svg>
+    <div class="app-header-bar">
+      <div class="app-header-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><clipPath id="brandClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+            <circle cx="100" cy="100" r="92" fill="#103F2C" stroke="#F3FBF6" stroke-width="9"/>
+            <g clip-path="url(#brandClip)">
+              <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+              <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+              <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+            </g>
+            <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+            <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+            <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          </svg>
+          <span class="brand-name">Trynet</span>
+        </div>
+        <nav class="app-nav">
+          <a href="#" class="app-nav-link app-nav-link--active">Uppdrag</a>
+          <a href="candidates.html" class="app-nav-link" data-matching-group-only hidden>Profiler</a>
+          <a href="admin.html" class="app-nav-link" data-admin-only hidden>Adminpanel</a>
+          <a href="radar.html" class="app-nav-link">Marknadsradar</a>
+          <a href="settings.html" class="app-nav-link">Inställningar</a>
+          <a href="handbok.html" class="app-nav-link">Bökigt?</a>
+        </nav>
+      </div>
+      <div class="app-header-right">
+        <button type="button" class="app-header-feedback" id="feedbackBtn" hidden>Grymta till Trynet</button>
+      </div>
+    </div>
+    <div class="app-header-title">
+      <h1 class="page-title">Uppdrag</h1>
+      <div class="app-header-stats" id="headerStats">Laddar…</div>
+    </div>
+  </header>
+
+  <div class="page">
+
+  <div class="filter-bar filter-bar--help">
+    <div class="filter-group filter-group--search">
+      <input type="search" class="keyword-search" id="assignmentSearch" autocomplete="off"
+             placeholder="Sök på ord, kund eller ort…" aria-label="Sök på ord, kund eller ort">
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group filter-group--keywords">
+      <button type="button" class="btn-keyword-toggle" id="keywordToggle"
+              aria-expanded="false" aria-controls="keywordPanel">
+        Kompetenser <span class="keyword-count" id="keywordCount"></span>
+      </button>
+      <div class="keyword-panel" id="keywordPanel" hidden>
+        
+        <div class="keyword-panel-actions">
+          <button type="button" class="link-btn" id="selectAllKeywords">Välj alla</button>
+          <button type="button" class="link-btn" id="selectNoneKeywords">Välj inga</button>
+        </div>
+        <input type="search" class="keyword-search" id="keywordSearch"
+               placeholder="Sök" aria-label="Sök kompetens">
+        <div id="keywordGroups"></div>
+      </div>
+    </div>
+    <div class="filter-divider"></div>
+    
+    <div class="filter-group filter-group--keywords">
+      <button type="button" class="btn-keyword-toggle" id="sourceToggle"
+              aria-expanded="false" aria-controls="sourcePanel">
+        Källor <span class="keyword-count" id="sourceCount"></span>
+      </button>
+      <div class="keyword-panel" id="sourcePanel" hidden>
+        <div class="keyword-panel-actions">
+          <button type="button" class="link-btn" id="selectAllSources">Välj alla</button>
+          <button type="button" class="link-btn" id="selectNoneSources">Välj inga</button>
+        </div>
+        <div class="chip-row" id="sourceChips" aria-label="Källor"></div>
+      </div>
+    </div>
+    <div class="filter-divider"></div>
+    
+    <div class="filter-group filter-group--keywords">
+      <button type="button" class="btn-keyword-toggle" id="locationToggle"
+              aria-expanded="false" aria-controls="locationPanel">
+        Ort <span class="keyword-count" id="locationCount"></span>
+      </button>
+      <div class="keyword-panel" id="locationPanel" hidden>
+        <div class="keyword-panel-actions">
+          <button type="button" class="link-btn" id="selectAllLocations">Alla orter</button>
+        </div>
+        <input type="search" class="keyword-search" id="locationSearch" placeholder="Sök" aria-label="Sök ort">
+        <div id="locationGroups"></div>
+      </div>
+    </div>
+    
+    <div class="filter-personal">
+      <button type="button" class="personal-btn" id="savedToggle" aria-pressed="false">★ Favoriter <span id="savedCount"></span></button>
+      <div class="personal-item">
+        <button type="button" class="personal-btn personal-link" id="saveSearchStart"
+                aria-expanded="false" aria-controls="saveSearchPanel">Spara den här sökningen</button>
+        <div class="keyword-panel personal-panel" id="saveSearchPanel" hidden>
+          <form class="search-save-form" id="saveSearchForm">
+            <label for="saveSearchName">Namn (valfritt)</label>
+            <input type="text" id="saveSearchName" maxlength="100" autocomplete="off">
+            <p class="search-save-preview" id="saveSearchPreview"></p>
+            <p class="search-save-error" id="saveSearchError" role="alert" hidden></p>
+            <div class="search-save-actions">
+              <button type="submit" class="btn-run" id="saveSearchSubmit">Spara</button>
+              <button type="button" class="link-btn" id="saveSearchCancel">Avbryt</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="personal-item">
+        <button type="button" class="personal-btn" id="searchesToggle"
+                aria-expanded="false" aria-controls="searchesPanel">Sparade sökningar <span id="searchesCount"></span></button>
+        <div class="keyword-panel personal-panel" id="searchesPanel" hidden>
+          <ul class="searches-list" id="searchesList" aria-label="Sparade sökningar"></ul>
+          <p class="searches-empty" id="searchesEmpty" hidden>Inga sparade sökningar än.</p>
+        </div>
+      </div>
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group filter-group--unmatched">
+      
+      <label class="unmatched-toggle unmatched-mode">
+        <span id="unmatchedLabel">Annonser utan träff:</span>
+        <select id="unmatchedMode">
+          <option value="hide" selected>Dölj</option>
+          <option value="show">Visa</option>
+          <option value="only">Visa endast</option>
+        </select>
+      </label>
+      
+      <label class="unmatched-toggle candidate-filter" data-admin-only hidden>
+        Kandidat
+        <select id="candidateFilter">
+          <option value="">Alla kandidater</option>
+        </select>
+      </label>
+      <label class="unmatched-toggle" data-admin-only hidden>
+        <input type="checkbox" id="includeSubcontractors"> Inkludera underkonsulter
+      </label>
+    </div>
+    <div class="filter-actions">
+      <button type="button" class="btn-refresh" id="refreshBtn" data-admin-only hidden>Läs in nya uppdrag</button>
+      <button type="button" class="btn-refresh" id="mailImportBtn" data-admin-only hidden>Läs in mejl</button>
+      <button type="button" class="btn-refresh" id="addToggle" aria-expanded="false" aria-controls="addPanel">Lägg till uppdrag</button>
+    </div>
+    
+    <form class="add-panel" id="addPanel" hidden novalidate>
+      <label class="add-field">
+        Länk till annonsen
+        <input type="url" class="keyword-search" id="addUrl" maxlength="500" autocomplete="off"
+               placeholder="https://…" required>
+      </label>
+      <div class="add-paste" id="addPaste" hidden>
+        <p class="add-reason" id="addReason"></p>
+        <label class="add-field">
+          Titel
+          <input type="text" class="keyword-search" id="addTitle" maxlength="300" autocomplete="off">
+        </label>
+        <label class="add-field">
+          Annonsen
+          <textarea id="addText" rows="10" maxlength="50000"></textarea>
+        </label>
+      </div>
+      <p class="add-error" id="addError" role="alert" hidden></p>
+      <div class="add-actions">
+        <button type="submit" class="btn-run" id="addSubmit">Lägg till</button>
+        <button type="button" class="link-btn" id="addCancel">Avbryt</button>
+      </div>
+    </form>
+    
+    <button type="button" class="help-btn help-btn--bottom" aria-expanded="false" aria-controls="helpPanel" aria-label="Hjälp" title="Hjälp">?</button>
+    <div class="help-panel" id="helpPanel" hidden>
+      <svg class="help-snout" width="40" height="40" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><clipPath id="helpClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+          <circle cx="100" cy="100" r="92" fill="#103F2C"/>
+          <g clip-path="url(#helpClip)">
+            <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+            <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+            <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+          </g>
+          <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+          <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+        </svg>
+      <div class="help-text">
+        <p class="help-heading">Trynets uppdragssida</p>
+        <p>Sök med fritext eller använd filter. Listan uppdateras direkt när du ändrar ett filter. Under Kompetenser väljer du vilka av Trynets sparade kompetenser som ska ge träff, under Källor vilka källor som visas och under Ort vilka orter som visas. Väljer du ett län kommer orterna i länet med. Kolumnen Pris visar priset i annonsen, som Trynets AI läste ut det; håll pekaren över priset för att se texten i annonsen. Sortera på Pris för att få kronor per timme först och uppdrag utan pris sist. Klicka på ett uppdrags titel för att läsa annonsen i Trynet; överst finns länken Öppna annonsen till källan. Uppdrag där Trynet inte har annonstexten länkar direkt till källan. Med Lägg till uppdrag kan du lägga till ett uppdrag i listan genom att klistra in en länk. Till höger om filtren finns Favoriter, dina stjärnmärkta uppdrag, och Spara den här sökningen, som sparar sökningen och filtren du har valt. Under Sparade sökningar öppnar du dem igen; de är dina egna.</p>
+        <p class="help-sub">Vad är Bäst match?</p>
+        <p>Varje kandidat mat§demosourceb med sina listade kompetenser mot uppdragens innehåll. Siffran visar hur många kompetenser den högst rankade kandidaten matchar. Tryck på siffran för att se alla och analysera resultaten med AI.</p>
+        <p class="help-sub">Hur fungerar AI-analysen?</p>
+        <p>Trynet läser hela uppdraget och de mest relevanta kandidatprofilerna och gör en samlad bedömning. Först kompetens och erfarenhet, sedan ort: AI:n jämför uppdragets ort med konsultens bostadsort och hur realistisk pendlingen är. Ett långt avstånd kan som mest göra Rekommenderas till Kanske, och vid distans eller saknad ort spelar orten ingen eller liten roll. Siffran i Bäst match räknar bara kompetenser.</p>
+        <p class="help-sub">Feedback till Trynets AI</p>
+        <p>Tryck tummen upp eller ner för att visa om du håller med eller inte. Utveckla gärna din åsikt i kommentarsfältet längst ner och kom med förbättringsförslag. Alla kommentarer används för att förbättra Trynets AI.</p>
+        <div class="help-admin" data-admin-only hidden>
+          <p><strong>Läs in mejl:</strong> Trynet använder först de befintliga tolkarna för DemoSourceJ och DemoSourceK. Om tolkare saknas eller inget uppdrag hittas försöker AI läsa mejlet. Hela annonsen bevaras; länkar öppnas inte och bilagor läses inte. Mejlen ändras inte i brevlådan. Resultatet visar även mejl utan uppdrag och mejl där hela annonsen inte fanns i mejlet, med AI:ns förklaring. Tryck igen om fler mejl väntar. Kontrollera särskilt resultat från nya utskicksformat.</p>
+          <p class="help-sub">För admin</p>
+          <p>Inkludera underkonsulter tar med dem i Bäst match, kompetensmatchning och AI-analys. De märks med (UK) i kandidatlistan. Väljer du en underkonsult i kandidatfiltret kryssas rutan i automatiskt.</p>
+          <p>Kompetenser redigeras i adminpanelen. Tryck på Läs in nya uppdrag för att hämta nya uppdrag från källorna. Uppdrag som skickats till uppdrag@exempelbolaget.invalid läses in med Läs in mejl, förutsatt att du är behörig till den delade brevlådan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="table-area">
+    <div id="statusMessage" class="status-message" hidden></div>
+    <div id="resultCount" class="result-count" role="status" hidden></div>
+
+    <div class="table-header">
+      <button type="button" class="th-sort" data-sort="title">Uppdrag</button>
+      <button type="button" class="th-sort" data-sort="location">Ort</button>
+      <button type="button" class="th-sort" data-sort="source">Källa</button>
+      <button type="button" class="th-sort th-sort--right" data-sort="price">Pris</button>
+      <button type="button" class="th-sort th-sort--right" data-sort="publishedAt">Datum</button>
+      <button type="button" class="th-sort th-sort--right" data-sort="match">Bäst match</button>
+    </div>
+    <div class="table-body" id="tableBody"></div>
+  </main>
+  </div>
+
+  <script src="faro-init.js"></script>
+  <script src="session.js"></script>
+  <script src="notice.js"></script>
+  <script src="grymta.js"></script>
+  <script src="help.js"></script>
+  <script src="source-labels.js"></script>
+  <script src="ai-result.js"></script>
+  <script src="saved-searches.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

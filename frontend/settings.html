@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trynet — Inställningar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="settings-screen">
+  <div class="test-banner" id="testBanner" role="status" hidden>Testmiljö</div>
+  <header class="app-header">
+    <svg class="header-snout" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><clipPath id="snoutWaves"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+      <g clip-path="url(#snoutWaves)">
+        <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.55"/>
+        <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.32"/>
+        <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.16"/>
+      </g>
+      <ellipse cx="94" cy="122" rx="50" ry="36" fill="#21694B"/>
+      <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+      <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+    </svg>
+    <div class="app-header-bar">
+      <div class="app-header-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><clipPath id="brandClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+            <circle cx="100" cy="100" r="92" fill="#103F2C" stroke="#F3FBF6" stroke-width="9"/>
+            <g clip-path="url(#brandClip)">
+              <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+              <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+              <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+            </g>
+            <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+            <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+            <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          </svg>
+          <span class="brand-name">Trynet</span>
+        </div>
+        <nav class="app-nav">
+          <a href="index.html" class="app-nav-link">Uppdrag</a>
+          <a href="candidates.html" class="app-nav-link" data-matching-group-only hidden>Profiler</a>
+          <a href="admin.html" class="app-nav-link" data-admin-only hidden>Adminpanel</a>
+          <a href="radar.html" class="app-nav-link">Marknadsradar</a>
+          <a href="settings.html" class="app-nav-link app-nav-link--active" aria-current="page">Inställningar</a>
+          <a href="handbok.html" class="app-nav-link">Bökigt?</a>
+        </nav>
+      </div>
+      <div class="app-header-right">
+        <button type="button" class="app-header-feedback" id="feedbackBtn" hidden>Grymta till Trynet</button>
+      </div>
+    </div>
+    <div class="app-header-title">
+      <h1 class="page-title">Inställningar</h1>
+    </div>
+  </header>
+
+  <div class="page">
+
+  <main class="table-area page-card settings-page">
+    <p id="settingsStatus" role="status" aria-live="polite">Laddar…</p>
+
+    <section class="settings-card" id="accountCard" aria-labelledby="accountHeading" hidden>
+      <h2 id="accountHeading">Konto</h2>
+      
+      <div class="settings-row">
+        <dl class="settings-list">
+          <dt>Inloggad som</dt>
+          <dd><span id="accountName"></span><span id="accountEmail" class="settings-muted"></span></dd>
+          <dt>Roll</dt>
+          <dd id="accountRole"></dd>
+        </dl>
+        <a class="btn-run settings-signout" id="signOutLink" hidden>Logga ut</a>
+        <p class="settings-muted settings-signout-note" id="signOutUnavailable" hidden>Logga ut: Inte tillgänglig lokalt.</p>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script src="faro-init.js"></script>
+  <script src="session.js"></script>
+  <script src="notice.js"></script>
+  <script src="grymta.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

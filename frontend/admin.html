@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trynet — Adminpanel</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="test-banner" id="testBanner" role="status" hidden>Testmiljö</div>
+  <header class="app-header">
+    <svg class="header-snout" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><clipPath id="snoutWaves"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+      <g clip-path="url(#snoutWaves)">
+        <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.55"/>
+        <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.32"/>
+        <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.16"/>
+      </g>
+      <ellipse cx="94" cy="122" rx="50" ry="36" fill="#21694B"/>
+      <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+      <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+    </svg>
+    <div class="app-header-bar">
+      <div class="app-header-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><clipPath id="brandClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+            <circle cx="100" cy="100" r="92" fill="#103F2C" stroke="#F3FBF6" stroke-width="9"/>
+            <g clip-path="url(#brandClip)">
+              <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+              <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+              <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+            </g>
+            <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+            <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+            <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          </svg>
+          <span class="brand-name">Trynet</span>
+        </div>
+        <nav class="app-nav">
+          <a href="index.html" class="app-nav-link">Uppdrag</a>
+          <a href="candidates.html" class="app-nav-link" data-matching-group-only hidden>Profiler</a>
+          <a href="admin.html" class="app-nav-link app-nav-link--active" data-admin-only hidden>Adminpanel</a>
+          <a href="radar.html" class="app-nav-link">Marknadsradar</a>
+          <a href="settings.html" class="app-nav-link">Inställningar</a>
+          <a href="handbok.html" class="app-nav-link">Bökigt?</a>
+        </nav>
+      </div>
+      <div class="app-header-right">
+        <button type="button" class="app-header-feedback" id="feedbackBtn" hidden>Grymta till Trynet</button>
+      </div>
+    </div>
+    <div class="app-header-title">
+      <h1 class="page-title">Adminpanel</h1>
+    </div>
+  </header>
+
+  <div class="page">
+
+  <div class="filter-bar admin-tabs has-help">
+    <button type="button" class="btn-saved-toggle" data-panel="kompetenslista" aria-pressed="true">Kompetenser <span class="admin-tab-count"></span></button>
+    <button type="button" class="btn-saved-toggle" data-panel="rollista" aria-pressed="false">Roller <span class="admin-tab-count"></span></button>
+    <button type="button" class="btn-saved-toggle" data-panel="ortlista" aria-pressed="false">Orter <span class="admin-tab-count"></span></button>
+    <button type="button" class="btn-saved-toggle" data-panel="superadmin" aria-pressed="false" data-superadmin-only hidden>Superadmin <span class="admin-tab-count"></span></button>
+    
+    <button type="button" class="help-btn help-btn--side" aria-expanded="false" aria-controls="helpPanel" aria-label="Hjälp" title="Hjälp">?</button>
+    <div class="help-panel" id="helpPanel" hidden>
+      <svg class="help-snout" width="40" height="40" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><clipPath id="helpClip"><rect x="122" y="0" width="78" height="100"/></clipPath></defs>
+          <circle cx="100" cy="100" r="92" fill="#103F2C"/>
+          <g clip-path="url(#helpClip)">
+            <circle cx="122" cy="100" r="18" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.75"/>
+            <circle cx="122" cy="100" r="30" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.45"/>
+            <circle cx="122" cy="100" r="42" fill="none" stroke="#8FE3B8" stroke-width="9" opacity="0.22"/>
+          </g>
+          <ellipse cx="94" cy="122" rx="50" ry="36" fill="#F3FBF6"/>
+          <ellipse cx="75" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+          <ellipse cx="113" cy="124" rx="8.5" ry="13" fill="#103F2C"/>
+        </svg>
+      <div class="help-text">
+        <p>Kompetenser är de ord Trynet letar efter i uppdragen. De används för att markera och filtrera uppdrag och för en första automatisk matchning mot kandidaterna. Klicka på en rad för att ändra namnet och synonymerna. Där finns också Slå ihop, som gör en annan kompetens till synonym och flyttar profilerna som har den, och ↗ på en synonym, som gör den till en egen kompetens (profilerna stannar). Exportera JSON finns under ⋯.</p>
+        <p>Roller används för att mäta trender i marknadsradarn. Lägg gärna till fler relevanta roller för oss.</p>
+        <p>Orter används i filtret Ort på Uppdrag. Varje ort har synonymer, till exempel Gbg för Göteborg. Under Orter som inte känns igen står ortsfälten som ingen ort träffar; lägg till dem som synonym eller som ny ort. Orten påverkar inte antalet matchande kompetenser. AI-analysen läser uppdragets ortfält som det står, inte den här listan.</p>
+        <p data-superadmin-only hidden>Importera JSON (under ⋯) läser in en fil i samma format som exporten. En rad med ID ändrar den befintliga kompetensen, en rad utan ID blir en ny, och synonymerna ersätts med filens lista. Du får se alla ändringar innan något sparas. Kompetenser som saknas i filen tas bara bort om du kryssar för dem. Står en saknad kompetens som synonym till en annan kompetens i filen slås de ihop, och kandidaterna får den kompetens som finns kvar. Finns ett fel i filen sparas ingenting.</p>
+        <p data-superadmin-only hidden>Händelser under Superadmin visar alla fel och varningar i Trynet på lättläst svenska: hämtningen från sajterna, mejlinläsningen, AI-anropen och de dagliga analyserna. Samma fel står på en rad med antal och första och senaste gången. Markera en rad som sedd eller åtgärdad; ett åtgärdat fel som kommer tillbaka blir nytt igen. Du får en notis första gången ett fel dyker upp. Raderna sparas i 90 dagar efter senaste gången.</p>
+        <p data-superadmin-only hidden>Pushnotiser skickar ut en notis till alla inloggade, direkt eller vid en vald tid. Den syns i notis-loggan uppe till höger, som lyser tills man har öppnat den. En planerad notis kan ändras och tas bort tills den har visats; en utskickad kan bara tas bort.</p>
+        <p data-superadmin-only hidden>AI-feedback visar de AI-analyser som någon har kommenterat eller tummat upp eller ner. Filtrera på kommentarer eller tummar och klicka på ett uppdrag för att se kommentaren och AI:ns bedömning av varje kandidat.</p>
+        <p data-superadmin-only hidden>Grymtningar visar meddelandena som skickats med Grymta till Trynet, nyast först, med namn och datum. Klicka på en rad för att läsa hela meddelandet. Kommentarer på AI-analyser finns under AI-feedback.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="kompetenslista" data-admin-panel>
+  <main class="table-area">
+    <div id="forbiddenMessage" class="empty-state" hidden>Bara för admin.</div>
+
+    <div id="adminContent" class="al-content" hidden>
+      <div class="filter-bar admin-toolbar al-sticky">
+        <div class="al-toolbar">
+          <input type="search" class="keyword-search admin-search" id="vocabSearch"
+                 placeholder="Sök term eller synonym…" aria-label="Sök term eller synonym">
+          <button type="button" class="btn-run admin-add-btn" aria-expanded="false" aria-controls="addTermForm">Lägg till</button>
+          <div class="admin-more">
+            <button type="button" class="admin-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="vocabMoreMenu" aria-label="Fler val" title="Fler val">⋯</button>
+            <div class="admin-more-menu" id="vocabMoreMenu" hidden>
+              <button type="button" id="exportBtn">Exportera JSON</button>
+              
+              <button type="button" id="importBtn" data-superadmin-only hidden>Importera JSON</button>
+            </div>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+        <form id="addTermForm" class="admin-add" hidden>
+          <input type="text" id="newTermName" class="keyword-search" placeholder="Ny term…" aria-label="Ny term" maxlength="200" required>
+          <label class="vocab-row-case">
+            <input type="checkbox" id="newTermCaseSensitive">
+            Skiftlägeskänslig
+          </label>
+          <button type="submit" class="btn-run">Lägg till term</button>
+          <button type="button" class="link-btn" data-close-add>Avbryt</button>
+        </form>
+        <div id="statusMessage" class="status-message" hidden></div>
+      </div>
+      <p id="lastImport" class="vocab-last-import" data-superadmin-only hidden></p>
+
+      <div class="al-card" id="vocabList"></div>
+    </div>
+  </main>
+  </section>
+
+  <section id="rollista" data-admin-panel hidden>
+  <main class="table-area">
+    <div id="roleForbiddenMessage" class="empty-state" hidden>Bara för admin.</div>
+
+    <div id="roleContent" class="al-content" hidden>
+      <div class="filter-bar admin-toolbar al-sticky">
+        <div class="al-toolbar">
+          <input type="search" class="keyword-search admin-search" id="roleSearch"
+                 placeholder="Sök roll eller synonym…" aria-label="Sök roll eller synonym">
+          <button type="button" class="btn-run admin-add-btn" aria-expanded="false" aria-controls="addRoleForm">Lägg till</button>
+          <div class="admin-more">
+            <button type="button" class="admin-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="roleMoreMenu" aria-label="Fler val" title="Fler val">⋯</button>
+            <div class="admin-more-menu" id="roleMoreMenu" hidden>
+              <button type="button" id="roleExportBtn">Exportera JSON</button>
+            </div>
+          </div>
+        </div>
+        <form id="addRoleForm" class="admin-add" hidden>
+          <input type="text" id="newRoleName" class="keyword-search" placeholder="Ny roll…" aria-label="Ny roll" maxlength="200" required>
+          <select id="newRoleArea" aria-label="Område" required></select>
+          <button type="submit" class="btn-run">Lägg till roll</button>
+          <button type="button" class="link-btn" data-close-add>Avbryt</button>
+        </form>
+        <div id="roleStatusMessage" class="status-message" hidden></div>
+      </div>
+
+      <div class="al-card" id="roleList"></div>
+    </div>
+  </main>
+  </section>
+  
+  <section id="ortlista" data-admin-panel hidden>
+  <main class="table-area">
+    <div id="locationForbiddenMessage" class="empty-state" hidden>Bara för admin.</div>
+
+    <div id="locationContent" class="al-content" hidden>
+      <div class="filter-bar admin-toolbar al-sticky">
+        <div class="al-toolbar">
+          <input type="search" class="keyword-search admin-search" id="locationAdminSearch"
+                 placeholder="Sök ort eller synonym…" aria-label="Sök ort eller synonym">
+          <button type="button" class="btn-run admin-add-btn" aria-expanded="false" aria-controls="addLocationForm">Lägg till</button>
+          <div class="admin-more">
+            <button type="button" class="admin-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="locationMoreMenu" aria-label="Fler val" title="Fler val">⋯</button>
+            <div class="admin-more-menu" id="locationMoreMenu" hidden>
+              <button type="button" id="locationExportBtn">Exportera JSON</button>
+            </div>
+          </div>
+        </div>
+        <form id="addLocationForm" class="admin-add" hidden>
+          <input type="text" id="newLocationName" class="keyword-search" placeholder="Ny ort…" aria-label="Ny ort" maxlength="200" required>
+          <select id="newLocationCounty" aria-label="Län"></select>
+          <button type="submit" class="btn-run">Lägg till ort</button>
+          <button type="button" class="link-btn" data-close-add>Avbryt</button>
+        </form>
+        <div id="locationStatusMessage" class="status-message" hidden></div>
+      </div>
+
+      <details class="al-unrecognized" id="unrecognizedLocations" hidden>
+        <summary id="unrecognizedSummary"></summary>
+        <ul id="unrecognizedList"></ul>
+      </details>
+
+      <div class="al-card" id="locationList"></div>
+    </div>
+  </main>
+  </section>
+  
+  <section id="superadmin" data-admin-panel hidden>
+  <div class="filter-bar admin-subtabs" role="group" aria-label="Superadmin">
+    <button type="button" class="btn-saved-toggle" data-subpanel="handelser" aria-pressed="true">Händelser <span class="admin-tab-count"></span></button>
+    <button type="button" class="btn-saved-toggle" data-subpanel="ai-feedback" aria-pressed="false">AI-feedback</button>
+    <button type="button" class="btn-saved-toggle" data-subpanel="grymtningar" aria-pressed="false">Grymtningar</button>
+    <button type="button" class="btn-saved-toggle" data-subpanel="pushnotiser" aria-pressed="false">Pushnotiser</button>
+  </div>
+  
+  <section id="handelser" data-superadmin-panel>
+  <main class="table-area al-content">
+    <div class="filter-bar al-sticky events-toolbar">
+      <label for="eventsType" class="sr-only">Typ</label>
+      <select id="eventsType" class="events-select">
+        <option value="">Alla typer</option>
+        <option value="sources">Källor</option>
+        <option value="mail">Mejl</option>
+        <option value="ai">AI</option>
+        <option value="daily">Dagliga analyser</option>
+        <option value="lists">Listor och start</option>
+        <option value="other">Övrigt</option>
+      </select>
+      <label for="eventsState" class="sr-only">Status</label>
+      <select id="eventsState" class="events-select">
+        <option value="open">Öppna</option>
+        <option value="resolved">Åtgärdade</option>
+        <option value="all">Alla</option>
+      </select>
+      <div id="eventsStatus" class="status-message" role="status" hidden></div>
+    </div>
+    <div id="eventsForbidden" class="empty-state" hidden>Bara för behöriga.</div>
+    <div id="eventsList" class="al-card events-list"></div>
+  </main>
+  </section>
+  <section id="ai-feedback" data-superadmin-panel hidden>
+  <main class="table-area">
+    <div id="aiFeedbackStatus" class="status-message" hidden></div>
+    <div id="aiFeedbackForbidden" class="empty-state" hidden>Bara för behöriga.</div>
+    <div id="aiFeedbackStats" class="fb-stats" hidden></div>
+    <div id="aiFeedbackList" class="fb-list" hidden></div>
+  </main>
+  </section>
+  
+  <section id="grymtningar" data-superadmin-panel hidden>
+  <main class="table-area">
+    <div id="gruntStatus" class="status-message" hidden></div>
+    <div id="gruntForbidden" class="empty-state" hidden>Bara för behöriga.</div>
+    <div id="gruntList" class="fb-list" hidden></div>
+  </main>
+  </section>
+  
+  <section id="pushnotiser" data-superadmin-panel hidden>
+  <main class="table-area al-content">
+    <div class="filter-bar al-sticky push-toolbar">
+      <button id="pushNew" type="button" class="btn-run">Skicka ut notis</button>
+      <form id="pushForm" class="push-form" hidden>
+        <label for="pushText">Text</label>
+        <textarea id="pushText" maxlength="500" rows="3" required></textarea>
+        <div class="push-form-foot">
+          <fieldset class="push-when">
+            <legend class="sr-only">När</legend>
+            <label><input type="radio" name="pushWhen" value="now" checked> Skicka direkt</label>
+            <label><input type="radio" name="pushWhen" value="later"> Schemalägg</label>
+            <label for="pushAt" class="sr-only">Datum och klockslag</label>
+            <input type="datetime-local" id="pushAt" hidden>
+          </fieldset>
+          <span id="pushCount" class="push-count">0/500</span>
+          <div class="push-actions-row">
+            <button id="pushSubmit" type="submit" class="btn-run">Skicka</button>
+            <button id="pushCancel" type="button" class="btn-refresh">Avbryt</button>
+          </div>
+        </div>
+      </form>
+      <div id="pushStatus" class="status-message" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div id="pushForbidden" class="empty-state" hidden>Bara för behöriga.</div>
+    <div id="pushList" class="al-card push-list" hidden></div>
+  </main>
+  </section>
+  </section>
+  </div>
+
+  <script src="faro-init.js"></script>
+  <script src="session.js"></script>
+  <script src="notice.js"></script>
+  <script src="grymta.js"></script>
+  <script src="help.js"></script>
+  <script src="adminpanel.js"></script>
+  <script src="admin.js"></script>
+  <script src="roles.js"></script>
+  <script src="locations.js"></script>
+  <script src="aifeedback.js"></script>
+  <script src="grymtningar.js"></script>
+  <script src="pushnotices.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>

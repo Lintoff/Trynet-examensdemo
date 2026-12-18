@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <WarningsAsErrors>$(WarningsAsErrors);CA2254</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.8.1" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.1.1" />
+    <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    
+    <PackageReference Include="MimeKit" Version="4.18.1" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <EmbeddedResource Include="Candidates\Vocabulary\kompetenslista.json" />
+    
+    <EmbeddedResource Include="Matching\rollista.json" />
+    
+    <EmbeddedResource Include="Matching\orter.json" />
+
+    <EmbeddedResource Include="Ai\Prompts\match-v6.system.txt" />
+    <EmbeddedResource Include="Ai\Prompts\match-v6.user.txt" />
+    <EmbeddedResource Include="Ai\Prompts\mail-extract-v1.system.txt" />
+    <EmbeddedResource Include="Ai\Prompts\profile-additions-v1.system.txt" />
+    <EmbeddedResource Include="Ai\Prompts\price-extract-v1.system.txt" />
+    <EmbeddedResource Include="Ai\Prompts\cv-extract-v2.system.txt" />
+    <EmbeddedResource Include="Ai\Prompts\cv-extract-v2.user.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <InternalsVisibleTo Include="Trynet.Api.Tests" />
+  </ItemGroup>
+
+</Project>
